@@ -2,10 +2,11 @@
 // compute(state, api) возвращает все значения, которые нужны экранам.
 
 import { DEMO } from './demo-data.js';
+import { addonsOf, lineKey, unitPrice } from './price.js';
 
 export const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
 export const PLATFORMS = ['ios', 'android', 'telegram'];
-export const SCREENS = ['onboard', 'chat', 'home', 'menu', 'product', 'cart', 'status', 'garden', 'places'];
+export const SCREENS = ['onboard', 'chat', 'home', 'menu', 'product', 'cart', 'status', 'garden', 'places', 'news'];
 
 export const QR = 'M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1z';
 
@@ -17,7 +18,7 @@ const PROMO = { spring: 'icematcha', summer: 'bumble', autumn: 'mochaccino', win
  * set  — частичное обновление состояния
  * api  — { timers: [] }; в рабочем приложении ещё placeOrder(order)
  * H0   — фактическая высота экрана телефона (в css-пикселях макета)
- * data — меню, кофейни и «как обычно». live: true включает режим рабочего приложения:
+ * data — меню, добавки, новости, кофейни, «как обычно» и promo (вечерняя скидка, см. js/price.js). live: true включает режим рабочего приложения:
  *        без нарисованной шапки Telegram, с оплатой при получении и статусом с сервера.
  */
 export function compute(st, set, api, H0, data = DEMO) {
@@ -37,24 +38,35 @@ export function compute(st, set, api, H0, data = DEMO) {
   const go = (s) => () => set({ screen: s });
   const cats = data.categories.map((c) => { const bg = TONE[c.color] || LI, on = c.id === cat; return { id: c.id, name: L(c.kk, c.ru), img: c.img, bg, fg: dark(bg) ? W : INK, on, line: on ? '#D93A2B' : 'transparent', tab: on ? INK : '#4A6350', open: () => set({ cat: c.id, screen: 'menu' }) }; });
   const variant = (d, sz) => d.v.find((x) => x.size === sz);
-  const priceOf = (l) => { const x = variant(by(l.id), l.size); return x ? (l.decaf && x.decaf != null ? x.decaf : x.price) : 0; };
-  const range = (v) => { const a = v.map((x) => x.price).sort((x, y) => x - y), lo = a[0], hi = a[a.length - 1]; return lo === hi ? money(lo) : money(lo).replace(/\s₸$/, '') + ' – ' + money(hi); };
+  const ADDONS = data.addons || [], promo = data.promo || null;
+  const cost = (l) => unitPrice(by(l.id), l, ADDONS, promo) || { base: 0, add: 0, off: 0, full: 0, price: 0 };
+  const priceOf = (l) => cost(l).price;
+  const inPromo = (d) => !!promo && promo.cats.includes(d.cat);
+  // Добавка доступна, если подходит к напитку и не в стоп-листе
+  const addonOk = (d, id) => (d.addons || []).includes(id) && ADDONS.some((a) => a.id === id && !a.stop);
+  const addonNames = (l) => addonsOf(l).map((id) => ADDONS.find((a) => a.id === id)).filter(Boolean).map((a) => L(a.kk, a.ru).toLowerCase());
+  const range = (v, f = (x) => x.price) => { const a = v.map(f).sort((x, y) => x - y), lo = a[0], hi = a[a.length - 1]; return lo === hi ? money(lo) : money(lo).replace(/\s₸$/, '') + ' – ' + money(hi); };
   const first = (d) => d.v[d.v.length - 1].size;
-  const items = DATA.filter((d) => d.cat === cat).map((d) => ({ id: d.id, name: d.name, img: d.img, bg: d.bg, fg: dark(d.bg) ? W : INK, orn: dark(d.bg) ? S('#A9BE63', '#D5E6EA', '#EBDDA6', '#CDE7BD') : W, price: d.stop ? L('Қазір жоқ', 'Нет в наличии') : range(d.v), stop: d.stop, open: () => set({ item: d.id, size: first(d), decaf: false, qty: 1, screen: 'product' }) }));
+  const items = DATA.filter((d) => d.cat === cat).map((d) => ({ id: d.id, name: d.name, img: d.img, bg: d.bg, fg: dark(d.bg) ? W : INK, orn: dark(d.bg) ? S('#A9BE63', '#D5E6EA', '#EBDDA6', '#CDE7BD') : W, price: d.stop ? L('Қазір жоқ', 'Нет в наличии') : range(d.v, (x) => priceOf({ id: d.id, size: x.size })), old: inPromo(d) && promo.now && !d.stop ? range(d.v) : '', tag: inPromo(d) && !d.stop ? (promo.now ? '−' + promo.percent + '%' : L(promo.from + '-ден −' + promo.percent + '%', 'с ' + promo.from + ' −' + promo.percent + '%')) : '', stop: d.stop, open: () => set({ item: d.id, size: first(d), decaf: false, addons: [], qty: 1, screen: 'product' }) }));
   const cur = by(st.item), size = st.size === undefined || !variant(cur, st.size) ? first(cur) : st.size, canDecaf = cur.v.some((x) => x.decaf != null), decaf = canDecaf && !!st.decaf, qty = st.qty ?? 1;
-  const unit = priceOf({ id: cur.id, size, decaf });
+  const extras = (cur.addons || []).map((id) => ADDONS.find((a) => a.id === id)).filter((a) => a && !a.stop), picked = extras.filter((a) => (st.addons || []).includes(a.id)).map((a) => a.id);
+  const unit = cost({ id: cur.id, size, decaf, addons: picked });
+  // Молоко выбирают одно, остальных добавок можно несколько
+  const flip = (a) => () => set({ addons: picked.includes(a.id) ? picked.filter((id) => id !== a.id) : [...picked.filter((id) => a.grp !== 'milk' || ADDONS.find((x) => x.id === id).grp !== 'milk'), a.id] });
+  const addonGroups = [['milk', L('Сүт', 'Молоко')], ['extra', L('Қосымша', 'Добавки')]].map(([grp, title]) => ({ grp, title, list: extras.filter((a) => a.grp === grp).map((a) => { const on = picked.includes(a.id); return { id: a.id, name: L(a.kk, a.ru), price: '+' + money(a.price), on, bg: on ? DP : 'transparent', fg: on ? W : INK, flip: flip(a) }; }) })).filter((g) => g.list.length);
+  const offer = !inPromo(cur) || cur.stop ? '' : promo.now ? L('Кешкі жеңілдік −' + promo.percent + '%', 'Вечерняя скидка −' + promo.percent + '%') : L(promo.from + '-ден кейін жеңілдік ' + promo.percent + '%', 'После ' + promo.from + ' скидка ' + promo.percent + '%');
   const szName = (k) => (k === 's' ? L('Шәйнек', 'Чайник') : k + ' мл');
-  const p = { name: cur.name, img: cur.img, bg: cur.bg, stop: cur.stop, isCoffee: cur.stamp, canDecaf, hasSizes: cur.v.some((x) => x.size !== ''), sizes: cur.v.map((x) => ({ k: x.size, label: szName(x.size), price: money(priceOf({ id: cur.id, size: x.size, decaf })), on: x.size === size, bg: x.size === size ? DP : 'transparent', fg: x.size === size ? W : INK, pick: () => set({ size: x.size }) })) };
+  const p = { name: cur.name, img: cur.img, bg: cur.bg, stop: cur.stop, addons: addonGroups, offer, old: unit.off ? money(unit.full) : '', now: money(unit.price), isCoffee: cur.stamp, canDecaf, hasSizes: cur.v.some((x) => x.size !== ''), sizes: cur.v.map((x) => ({ k: x.size, label: szName(x.size), price: money(priceOf({ id: cur.id, size: x.size, decaf })), on: x.size === size, bg: x.size === size ? DP : 'transparent', fg: x.size === size ? W : INK, pick: () => set({ size: x.size }) })) };
   const known = (l) => DATA.some((d) => d.id === l.id && variant(d, l.size));
-  const raw = st.cart.filter(known).map((l) => ({ ...l, u: priceOf(l) }));
-  const put = (list, x) => { const i = list.findIndex((l) => l.id === x.id && l.size === x.size && l.decaf === x.decaf); return i < 0 ? [...list, x] : list.map((l, j) => (j === i ? { ...l, n: l.n + x.n } : l)); };
+  const raw = st.cart.filter(known).map((l) => { const c = cost(l); return { ...l, addons: addonsOf(l), u: c.price, off: c.off, gift: c.base - c.off }; });
+  const put = (list, x) => { const i = list.findIndex((l) => lineKey(l) === lineKey(x)); return i < 0 ? [...list, x] : list.map((l, j) => (j === i ? { ...l, n: l.n + x.n } : l)); };
   const bump = (i, d) => () => set({ cart: raw.map((l, j) => (j === i ? { ...l, n: l.n + d } : l)).filter((l) => l.n > 0) });
-  const cart = raw.map((l, i) => { const d = by(l.id); return { key: l.id + '|' + l.size + '|' + l.decaf, name: d.name, img: d.img, bg: d.bg, stop: d.stop, opt: [l.size ? szName(l.size) : '', l.decaf ? 'декаф' : ''].filter(Boolean).join(', '), sum: money(l.u * l.n), n: l.n, inc: bump(i, 1), dec: bump(i, -1) }; });
+  const cart = raw.map((l, i) => { const d = by(l.id); const gone = l.addons.some((id) => !addonOk(d, id)); return { key: lineKey(l), name: d.name, img: d.img, bg: d.bg, stop: d.stop || gone, stopText: d.stop || !gone ? L('Қазір жоқ', 'Нет в наличии') : L('Қосымшасы таусылды', 'Добавка закончилась'), old: l.off ? money((l.u + l.off) * l.n) : '', opt: [l.size ? szName(l.size) : '', l.decaf ? 'декаф' : '', ...addonNames(l)].filter(Boolean).join(', '), sum: money(l.u * l.n), n: l.n, inc: bump(i, 1), dec: bump(i, -1) }; });
   const count = raw.reduce((a, l) => a + l.n, 0), sub = raw.reduce((a, l) => a + l.n * l.u, 0);
   const coffees = raw.filter((l) => by(l.id).stamp), cups = coffees.reduce((a, l) => a + l.n, 0);
-  const giftReady = st.stamps >= 6 && cups > 0, gift = giftReady && st.useGift !== false, giftPrice = giftReady ? Math.min(...coffees.map((l) => l.u)) : 0, total = sub - (gift ? giftPrice : 0);
-  const usualRaw = (data.usual || []).filter(known), usualOk = usualRaw.length > 0 && usualRaw.length === (data.usual || []).length && usualRaw.every((l) => !by(l.id).stop);
-  const usual = usualOk ? { imgs: usualRaw.slice(0, 2).map((l) => by(l.id).img), what: live ? usualRaw.map((l) => by(l.id).name + (l.size ? ' ' + szName(l.size) : '') + (l.n > 1 ? ' × ' + l.n : '')).join(', ') : L('Latte 450 мл, ванильді круассан', 'Латте 450 мл, ванильный круассан'), sum: money(usualRaw.reduce((a, l) => a + priceOf(l) * l.n, 0)) } : null;
+  const giftReady = st.stamps >= 6 && cups > 0, gift = giftReady && st.useGift !== false, giftPrice = giftReady ? Math.min(...coffees.map((l) => l.gift)) : 0, total = sub - (gift ? giftPrice : 0);
+  const usualRaw = (data.usual || []).filter(known), usualOk = usualRaw.length > 0 && usualRaw.length === (data.usual || []).length && usualRaw.every((l) => !by(l.id).stop && addonsOf(l).every((id) => addonOk(by(l.id), id)));
+  const usual = usualOk ? { imgs: usualRaw.slice(0, 2).map((l) => by(l.id).img), what: live ? usualRaw.map((l) => by(l.id).name + (l.size ? ' ' + szName(l.size) : '') + addonNames(l).map((n) => ' + ' + n).join('') + (l.n > 1 ? ' × ' + l.n : '')).join(', ') : L('Latte 450 мл, ванильді круассан', 'Латте 450 мл, ванильный круассан'), sum: money(usualRaw.reduce((a, l) => a + priceOf(l) * l.n, 0)) } : null;
   const BR = data.branches.map((b) => ({ ...b, name: L(b.kk, b.ru), short: L(b.shortKk, b.shortRu) }));
   const bi = Math.max(0, Math.min(BR.length - 1, Number(st.branch) || 0)), kitty = !!BR[bi].cat, meow = !!st.meow, branch = { name: BR[bi].name, short: BR[bi].short };
   // Почему кофейня сейчас не принимает заказы (приходит с сервера)
@@ -79,10 +91,22 @@ export function compute(st, set, api, H0, data = DEMO) {
   const nav = NAV.map((n) => { const on = n[0] === screen; return { id: n[0], label: n[1], d: n[2], go: go(n[0]), cur: on ? 'page' : 'false', bg: on ? S('#D3DE9C', '#CFE6EC', '#F2C766', '#BFE3B0') : 'transparent', fg: on ? INK : W, abg: on ? DP : 'transparent', afg: on ? W : INK, tfg: on ? DP : '#5B7060' }; });
   const th = { paper: CR, soft: S('#DDE6B4', '#D5E6EA', '#EBDDA6', '#D6ECC8'), line: S('#CBD79B', '#BFD5DB', '#DCCB8E', '#BFDDB0'), bar: S('#E3EBC3', '#DCEAED', '#F0E4B4', '#DDF0D2'), card: S('#F5F7E6', '#D5E6EA', '#F7F4E0', '#D6ECC8'), on: S('#0C3A1D', '#FFFDF3'), onInk: S(INK, '#FFFDF3'), strip: S('#F2B1BC', '#A9D0DC', '#E88B5A', '#F3B8C4'), banner: S('#2548A8', '#BE2F26', '#8A2F27', '#17798C'), place: S('#F5C433', '#A9D0DC', '#F0B849', '#A8DCDD'), gBg: S(DP, CR, DP, CR), gInk: S(W, INK, W, INK), gHi: S('#F9DB72', '#B3291E', '#F9DB72', '#116273'), ground: 'transparent' };
   const im = { winter: { on: 'assets/img/9cb9b38124af7eee5a3ab56e4e9fd80d.webp', home: 'assets/img/76dc2dff6b970473529102587077667c.webp', sky: 'assets/img/6ce4c6d04213b33ec2447c6fbff666ab.webp', status: 'assets/img/39329ba45aa3204dcb9f2c8d65f9122d.webp', bird: 'assets/img/fc7782821eba4fcc50af351888d45cff.webp', horse: 'assets/img/29e44d7ac8c2f5f53f42a73e6e8713ad.webp', yurt: 'assets/img/72d3c4eed65ff55963a6375e729a2316.webp', mini: 'assets/img/a0eb05ee311148fc34767933a4ee09cc.webp', cat: 'assets/img/a65c9b316dbefe8a30a7a5edfce8d754.webp', promo: 'assets/img/2a90b9ef36ce5e4719705054b3b40634.webp', cup: 'assets/img/0b763b3ba8b7341e4de67bef325856f9.webp' }, summer: { on: 'assets/img/de1d301ca536e6e360cc98bfd2d97f07.webp', home: 'assets/img/23eacc48b4dbb01d2a673003e027da3b.webp', sky: 'assets/img/6a0b1bdb54d4b7984b3a7a2bfc363e77.webp', status: 'assets/img/856395e391a9b73d3e0c3f4e93132ca7.webp', bird: 'assets/img/ef4c927a1bf8bb0872d7c28f95dc91be.webp', horse: 'assets/img/06a188b802834f4a998ebf0c704d1e01.webp', yurt: 'assets/img/0c861aa21ae8fe8d9207312a0b6437ea.webp', mini: 'assets/img/1121ada8c7aa7ada6efed8b75471267e.webp', cat: 'assets/img/9320ca90bd963dd6b7b67978fe6b02b7.webp', promo: 'assets/img/cdf8372f94ac99d7bf1b6f7d7697422c.webp', cup: 'assets/img/76d1781654e917d5980c4cb2c71cce5b.webp' }, autumn: { on: 'assets/img/d881dd7d782b0d2df6b79ab8c397f61f.webp', home: 'assets/img/63f7c472040b3cf18ecbef108f8e6f8c.webp', sky: 'assets/img/e84c0dc6eae5f231a218c8cf9ffa2a1d.webp', status: 'assets/img/454fa6b001e8c201de7d31fe2fdcd9ab.webp', bird: 'assets/img/237765c017b175621f1e7e0a703a20ac.webp', horse: 'assets/img/a6b96e94d18eb04246310259d62c3dd8.webp', yurt: 'assets/img/0c861aa21ae8fe8d9207312a0b6437ea.webp', mini: 'assets/img/608acbaa8d7d4e95d52f273731f9fd5b.webp', cat: 'assets/img/5d54da7a085b0b93895af3cb669daf46.webp', promo: 'assets/img/cb152a79ad19719506aaa3540de6d28d.webp', cup: 'assets/img/e83d92d539caaa415773c1e86c641b6d.webp' }, spring: { on: 'assets/img/c4d3dcb7b53b58388f849e7b0a20dd4b.webp', home: 'assets/img/273b631c79694ac17c269515f8621a10.webp', sky: 'assets/img/208dfdf189e95c2d61c14d52c178c4d7.webp', status: 'assets/img/3d0e3943148337b82e227100fd190790.webp', bird: 'assets/img/d0afdda564230e9b6f5e3f9f2c61e340.webp', horse: 'assets/img/704658a26e7820945104ff2eb7784261.webp', yurt: 'assets/img/27e4d482eda3159361c250b47595c0dc.webp', mini: 'assets/img/207fafaa49bff3854f8d7ad83edfea4f.webp', cat: 'assets/img/918dd2479956234fc50b907560b00eb2.webp', promo: 'assets/img/73f83c35a2a2227c89c86b1327920b45.webp', cup: 'assets/img/c14d67abf82fded072c90bc783f51587.webp' } }[se];
+  // Новости. Текст о скидке собирается из её настроек, а без скидки такой новости нет
+  const fill = (s) => s.replaceAll('{percent}', promo?.percent).replaceAll('{from}', promo?.from).replaceAll('{cats}', () => data.categories.filter((c) => promo?.cats.includes(c.id)).map((c) => L(c.kk, c.ru).toLowerCase()).join(', '));
+  const NEWS_BG = [YE, RV, PK, LI];
+  const news = (data.news || []).filter((n) => !n.evening || (promo && promo.cats.length)).map((n, i) => {
+    const bg = NEWS_BG[i % 4], kind = n.link.split(':')[0], shopOf = n.branch && data.branches.find((b) => b.id === n.branch);
+    const open = { menu: () => set({ cat: n.link.slice(5), screen: 'menu' }), garden: go('garden'), places: go('places') }[kind];
+    return {
+      id: n.id, img: n.img, bg, fg: dark(bg) ? W : INK, title: fill(L(n.titleKk, n.titleRu)), text: fill(L(n.textKk, n.textRu)),
+      note: live && shopOf?.state === 'soon' ? L('Бұл кофеханада қосымша арқылы тапсырыс әзірге қабылданбайды.', 'Заказ через приложение в этой кофейне пока недоступен.') : '',
+      open, tap: open || go('news'), action: { menu: L('Мәзірді ашу', 'Открыть меню'), garden: L('Бонустарымды көру', 'Посмотреть мои бонусы'), places: L('Кофеханаларды көру', 'Посмотреть кофейни') }[kind]
+    };
+  });
   const tabs = ['home', 'menu', 'garden', 'places'].includes(screen), hasCart = count > 0;
   const pay = () => {
     if (!count) return set({ screen: 'menu' });
-    if (live) return api.placeOrder({ lines: raw.map((l) => ({ id: l.id, size: l.size, decaf: l.decaf, n: l.n })), total, useGift: gift });
+    if (live) return api.placeOrder({ lines: raw.map((l) => ({ id: l.id, size: l.size, decaf: l.decaf, addons: l.addons, n: l.n })), total, useGift: gift });
     api.timers.forEach(clearTimeout);
     // Лишние кофе не сгорают, а переходят в следующий круг
     const next = gift ? st.stamps - 6 + cups - 1 : st.stamps + cups;
@@ -119,7 +143,7 @@ export function compute(st, set, api, H0, data = DEMO) {
     seeGarden: S(L('Гүлзарды көру', 'Посмотреть цветник'), L('Аспанды көру', 'Посмотреть небо'), L('Бақты көру', 'Посмотреть сад'), L('Өрікті көру', 'Посмотреть урюк')),
     seven: S(L('Жеті қызғалдақ', 'Семь тюльпанов'), L('Жетіқарақшы', 'Семь звёзд'), L('Жеті алма', 'Семь яблок'), L('Өрік гүлдеді', 'Урюк зацвёл')),
     rule: S(L('Әр кофеге бір қызғалдақ өседі. Алтауын жинасаңыз, жетінші кофе тегін.', 'За каждый кофе вырастает тюльпан. Соберите шесть, и седьмой кофе бесплатно.'), L('Әр кофе бір жұлдыз жағады. Алтауын жақсаңыз, жетінші кофе тегін.', 'Каждый кофе зажигает звезду. Зажгите шесть, и седьмой кофе бесплатно.'), L('Әр кофеден бір алма піседі. Алтауы піссе, жетінші кофе тегін.', 'С каждым кофе созревает яблоко. Созреют шесть, и седьмой кофе бесплатно.'), L('Әр кофе өріктің бір бүршігін ашады. Алты гүл ашылса, жетінші кофе тегін.', 'Каждый кофе раскрывает бутон урюка. Раскроются шесть, и седьмой кофе бесплатно.')),
-    noStock: L('Қазір жоқ', 'Нет в наличии'), myOrders: L('Тапсырыстарым', 'Мои заказы'), useGift: L('Сыйлықты пайдалану', 'Использовать подарок'), pickCode: L('Баристаға осы нөмірді айтыңыз', 'Назовите этот номер баристе'), payOnPickup: L('Кассада алған кезде төлейсіз', 'При получении на кассе'),
+    noStock: L('Қазір жоқ', 'Нет в наличии'), news: L('Жаңалықтар', 'Новости'), allNews: L('Барлығы', 'Все'), noNews: L('Әзірге жаңалық жоқ', 'Новостей пока нет'), myOrders: L('Тапсырыстарым', 'Мои заказы'), useGift: L('Сыйлықты пайдалану', 'Использовать подарок'), pickCode: L('Баристаға осы нөмірді айтыңыз', 'Назовите этот номер баристе'), payOnPickup: L('Кассада алған кезде төлейсіз', 'При получении на кассе'),
     atDesk: L('Кассада төлегенде осы кодты көрсетіңіз', 'Покажите этот код, когда платите на кассе'), places: L('Кофеханалар', 'Кофейни'), cart: L('Себет', 'Корзина'),
     // Telegram-бот
     bot: L('бот', 'бот'),
@@ -144,18 +168,18 @@ export function compute(st, set, api, H0, data = DEMO) {
     birdX: win ? [232, 196, 160][bird] : aut ? [200, 172, 146][bird] : spr ? [214, 180, 150][bird] : an ? [262, 218, 182][bird] : [244, 204, 168][bird],
     pad: live ? (hasCart ? 138 : 84) + inB : ios ? 108 : an ? (hasCart ? 180 : 112) : (hasCart ? 152 : 98), ctaPad: live ? 14 + inB : ios ? 32 : 26, navPad: live ? 6 + inB : 26, cartML: tg ? 0 : -12, bigW: an ? 400 : 350,
     ios, an, tg, notTg: !tg || !!data.ownBack, navIos: ios && tabs, navAndroid: an && tabs, navTg: tg && tabs, tabs, screen,
-    go: { onboard: go('onboard'), chat: go('chat'), home: go('home'), menu: go('menu'), garden: go('garden'), places: go('places'), cart: go('cart'), status: go('status') },
+    go: { onboard: go('onboard'), chat: go('chat'), home: go('home'), menu: go('menu'), garden: go('garden'), places: go('places'), cart: go('cart'), status: go('status'), news: go('news') }, news,
     swap: () => (api.setLang ? api.setLang(lang === 'kk' ? 'ru' : 'kk') : set({ lang: lang === 'kk' ? 'ru' : 'kk' })),
     headline: left > 0 ? L('Тағы ' + left + ' кофе, жетіншісі сыйлық', 'Ещё ' + left + ' кофе, седьмой в подарок') : L('Келесі кофе сізге сыйлық', 'Следующий кофе в подарок'),
     leftLine: left > 0 ? S(L('Сыйлыққа дейін ' + left + ' қызғалдақ қалды', 'До подарка ещё тюльпанов: ' + left), L('Сыйлыққа дейін ' + left + ' жұлдыз қалды', 'До подарка ещё звёзд: ' + left), L('Сыйлыққа дейін ' + left + ' алма қалды', 'До подарка ещё яблок: ' + left), L('Сыйлыққа дейін ' + left + ' гүл қалды', 'До подарка ещё цветков: ' + left)) : S(L('Гүлзар толды, кофе бізден', 'Цветник полон, кофе за наш счёт'), L('Алты жұлдыз жанды, кофе бізден', 'Шесть звёзд горят, кофе за наш счёт'), L('Алты алма пісті, кофе бізден', 'Шесть яблок созрели, кофе за наш счёт'), L('Алты гүл ашылды, кофе бізден', 'Шесть цветков раскрылись, кофе за наш счёт')),
     live, usual, shop, giftReady, useGift: gift, flipGift: () => set({ useGift: !gift }), stopped: cart.some((l) => l.stop),
-    promo: !live || DATA.some((d) => d.id === PROMO[se] && !d.stop), openPromo: () => { const d = DATA.find((x) => x.id === PROMO[se]); return live ? set({ item: d.id, size: first(d), decaf: false, qty: 1, screen: 'product' }) : set({ cat: 'coffee', screen: 'menu' }); },
+    promo: !live || DATA.some((d) => d.id === PROMO[se] && !d.stop), openPromo: () => { const d = DATA.find((x) => x.id === PROMO[se]); return live ? set({ item: d.id, size: first(d), decaf: false, addons: [], qty: 1, screen: 'product' }) : set({ cat: 'coffee', screen: 'menu' }); },
     promoSub: live && DATA.some((d) => d.id === PROMO[se]) ? range(by(PROMO[se]).v) : t.flowerSub,
     tulips, cats, items, p, cart, branch, places, nav, count, hasCart, gift, qty, decaf, horn: 'M0 0V-26C0-50-36-54-38-28C-39-10-17-9-17-23M0-26C0-50 36-54 38-28C39-10 17-9 17-23',
     patId: 'tp' + pf + se, emptyCart: !count,
     sw: { bg: decaf ? '#1F7A3C' : '#8A9A78', x: decaf ? 26 : 4 }, flipDecaf: () => set({ decaf: !decaf }),
     inc: () => set({ qty: qty + 1 }), dec: () => set({ qty: Math.max(1, qty - 1) }),
-    add: () => set({ cart: put(raw, { id: cur.id, size, decaf, n: qty, u: unit }), screen: 'menu', qty: 1 }), addLabel: L('Қосу', 'Добавить') + ' · ' + money(unit * qty),
+    add: () => set({ cart: put(raw, { id: cur.id, size, decaf, addons: picked, n: qty }), screen: 'menu', qty: 1, addons: [] }), addLabel: L('Қосу', 'Добавить') + ' · ' + money(unit.price * qty),
     addUsual: () => set({ cart: usualRaw.reduce(put, raw) }),
     times: seg([L('Қазір', 'Сейчас'), L('15 мин кейін', 'Через 15 мин'), L('30 мин кейін', 'Через 30 мин')], 'when'),
     pays: seg(ios ? ['Kaspi', 'Apple Pay'] : an ? ['Kaspi', 'Google Pay'] : ['Kaspi', L('Банк картасы', 'Банковская карта')], 'payBy'),
@@ -163,7 +187,7 @@ export function compute(st, set, api, H0, data = DEMO) {
     orderNo: st.orderNo || 214,
     stepTitle: st.statusTitle || [L('Тапсырыс қабылданды', 'Заказ принят'), L('Кофеңіз дайындалып жатыр', 'Готовим ваш кофе'), kitty ? L('Дайын, мысық сізді күтіп отыр', 'Готово, кот уже ждёт вас') : L('Дайын, келіп алыңыз', 'Готово, забирайте')][step],
     steps: stepNames.map((s, i) => ({ label: s, bar: i <= step ? S('#F5C433', '#BE2F26', '#F5C433', '#17798C') : S('#3C7A50', '#BFD5DB', '#3C7A50', '#C9DFBE'), fg: i <= step ? S(W, INK, W, INK) : S('#C4D6B4', '#4A6350', '#C4D6B4', '#4A6350') })),
-    tgBack: tabs ? go('chat') : go(screen === 'status' ? 'home' : 'menu'), tgLabel: tabs ? L('Жабу', 'Закрыть') : L('Артқа', 'Назад'), tgIcon: tabs ? 'M1.5 1.5l9 9M10.5 1.5l-9 9' : 'M8 1.5 3 6l5 4.5',
+    tgBack: tabs ? go('chat') : go(['status', 'news'].includes(screen) ? 'home' : 'menu'), tgLabel: tabs ? L('Жабу', 'Закрыть') : L('Артқа', 'Назад'), tgIcon: tabs ? 'M1.5 1.5l9 9M10.5 1.5l-9 9' : 'M8 1.5 3 6l5 4.5',
     backIcon: an ? 'M19 11H4M10 4.5 3.5 11l6.5 6.5' : 'M13.5 4 6.5 11l7 7',
     qr: QR, qrBox: '0 0 21 21',
     chat: {

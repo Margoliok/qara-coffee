@@ -18,7 +18,7 @@ export const texts = (lang) => {
     orders: L('Тапсырыстарым', 'Мои заказы'), noOrders: L('Әзірге тапсырыс жоқ', 'Заказов пока нет'),
     cancel: L('Тапсырыстан бас тарту', 'Отменить заказ'), sure: L('Шынымен бас тартасыз ба?', 'Точно отменить?'), yes: L('Иә', 'Да, отменить'), no: L('Жоқ', 'Нет'),
     cantCancel: L('Бариста дайындай бастады. Бас тарту үшін кофеханаға айтыңыз.', 'Бариста уже готовит. Чтобы отменить, скажите в кофейне.'),
-    gift: L('Сыйлық кофе', 'Кофе в подарок'), toPay: L('Кассада төлейсіз', 'К оплате на кассе'), paid: L('Барлығы', 'Итого'),
+    gift: L('Сыйлық кофе', 'Кофе в подарок'), promo: L('Кешкі жеңілдік', 'Вечерняя скидка'), toPay: L('Кассада төлейсіз', 'К оплате на кассе'), paid: L('Барлығы', 'Итого'),
     code: L('Баристаға осы нөмірді айтыңыз', 'Назовите этот номер баристе'), at: L('Дайын болатын уақыты', 'Будет готово к'),
     slow: L('Кофехана әлі жауап бермеді. Күтуге немесе бас тартуға болады.', 'Кофейня ещё не ответила. Можно подождать или отменить.'),
     wipe: L('Деректерімді жою', 'Удалить мои данные'), wipeSure: L('Нөміріңіз, тарихыңыз және жиналған бонустар жойылады', 'Удалим номер, историю и накопленные бонусы'), wipeYes: L('Жою', 'Удалить'),
@@ -34,6 +34,7 @@ export const texts = (lang) => {
     reason: { stock: L('Өнім таусылды', 'Закончились продукты'), busy: L('Қазір тапсырыс өте көп', 'Сейчас слишком много заказов'), closing: L('Кофехана жабылып жатыр', 'Кофейня закрывается'), equipment: L('Құрылғы істемей тұр', 'Не работает оборудование') },
     err: {
       network: L('Байланыс жоқ. Тапсырыс екі рет кетпейді, қайта басып көріңіз.', 'Нет связи. Нажмите ещё раз, заказ не задвоится.'),
+      evening: L('Кешкі жеңілдік басталды, сома азайды. Тексеріп, қайта басыңыз.', 'Началась вечерняя скидка, сумма стала меньше. Проверьте её и оформите заказ.'),
       total_changed: L('Баға немесе сыйлық өзгерді. Соманы тексеріп, қайта басыңыз.', 'Изменилась цена или подарок. Проверьте сумму и нажмите ещё раз.'),
       menu_changed: L('Мәзір өзгерді. Себетті тексеріңіз.', 'Меню изменилось. Проверьте корзину.'),
       stopped: L('Себетте таусылған өнім бар. Оны алып тастаңыз.', 'В корзине есть то, что закончилось. Уберите эти позиции.'),
@@ -48,7 +49,7 @@ export const texts = (lang) => {
   };
 };
 
-const lineText = (l, lang) => l[lang] + (l.size ? (l.size === 's' ? (lang === 'kk' ? ', шәйнек' : ', чайник') : `, ${l.size} мл`) : '') + (l.decaf ? ', декаф' : '') + (l.n > 1 ? ` × ${l.n}` : '');
+const lineText = (l, lang) => l[lang] + (l.size ? (l.size === 's' ? (lang === 'kk' ? ', шәйнек' : ', чайник') : `, ${l.size} мл`) : '') + (l.decaf ? ', декаф' : '') + l.addons.map((a) => ', ' + a[lang].toLowerCase()).join('') + (l.n > 1 ? ` × ${l.n}` : '');
 export const clock = (iso) => new Date(iso).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Almaty' });
 
 // ───────── Вход: согласие и номер ─────────
@@ -93,6 +94,7 @@ export function StatusCard({ v, o, st, set }) {
       ${open && o.readyAt && o.status !== 'ready' && html`<div style="font-size:15px">${x.at} ${clock(o.readyAt)}</div>`}
       <div style=${`${open || o.reason ? `border-top:1.5px solid ${v.th.line};padding-top:8px;` : ''}display:flex;flex-direction:column;gap:4px;font-size:15px`}>
         ${o.lines.map((l) => html`<div style="display:flex;justify-content:space-between;gap:10px"><span>${lineText(l, st.lang)}</span><span style="white-space:nowrap">${money(l.price * l.n)}</span></div>`)}
+        ${o.promo > 0 && html`<div style="display:flex;justify-content:space-between;font-weight:600;color:#B3291E"><span>${x.promo}</span><span>−${money(o.promo)}</span></div>`}
         ${o.gift > 0 && html`<div style="display:flex;justify-content:space-between;font-weight:600;color:#B3291E"><span>${x.gift}</span><span>−${money(o.gift)}</span></div>`}
         <div style="display:flex;justify-content:space-between;font-weight:600;font-size:17px"><span>${open ? x.toPay : x.paid}</span><span>${money(o.total)}</span></div>
       </div>

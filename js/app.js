@@ -14,7 +14,7 @@ const SEASON_UI = {
 };
 const PLATFORM_UI = { ios: 'iPhone', android: 'Android', telegram: 'Telegram' };
 const LOYALTY_UI = { spring: 'Урюк', summer: 'Цветник', autumn: 'Сад', winter: 'Небо' };
-const SCREEN_UI = { onboard: 'Вход', chat: 'Чат-бот', home: 'Главная', menu: 'Меню', product: 'Товар', cart: 'Корзина', status: 'Статус заказа', garden: 'Лояльность', places: 'Кофейни' };
+const SCREEN_UI = { onboard: 'Вход', chat: 'Чат-бот', home: 'Главная', menu: 'Меню', product: 'Товар', cart: 'Корзина', status: 'Статус заказа', garden: 'Лояльность', places: 'Кофейни', news: 'Новости' };
 
 function readUrl() {
   const q = new URLSearchParams(location.search);
@@ -29,7 +29,7 @@ function readUrl() {
 
 const base = () => ({
   platform: 'ios', season: 'summer', lang: 'kk', screen: 'onboard',
-  stamps: 4, branch: 0, cat: 'coffee', item: 'latte', size: undefined, decaf: false, qty: 1,
+  stamps: 4, branch: 0, cat: 'coffee', item: 'latte', size: undefined, decaf: false, addons: [], qty: 1, evening: false,
   cart: [], when: 0, payBy: 0, step: 1, meow: false, phone: '', msgs: [], draft: '', orderNo: 214
 });
 
@@ -100,6 +100,11 @@ class App extends Component {
         ${seg(SEASONS.map((x) => [x, SEASON_UI[x].ru, SEASON_UI[x].dot]), s.season, 'Сезон', (x) => this.setState({ season: x }))}
       </section>
       <section>
+        <h3>Время суток</h3>
+        ${seg([[false, 'День'], [true, 'После ' + DEMO.evening.from]], s.evening, 'Время суток', (x) => this.setState({ evening: x }))}
+        <p class="hint">Вечером круассаны, десерты и сытная еда дешевле на ${DEMO.evening.percent}%.</p>
+      </section>
+      <section>
         <h3>Язык приложения</h3>
         ${seg([['kk', 'Қазақша'], ['ru', 'Русский']], s.lang, 'Язык', (x) => this.setState({ lang: x }))}
       </section>
@@ -138,7 +143,7 @@ class App extends Component {
       const availH = s.vh - 76, availW = s.vw - 420;
       scale = Math.min(1, availH / (H + 28), Math.max(0.5, availW / (W + 28)));
     }
-    const v = compute(s, this.set, this.api, H);
+    const v = compute(s, this.set, this.api, H, { ...DEMO, promo: { ...DEMO.evening, now: s.evening } });
     const phone = html`<${PhoneApp} v=${v} st=${s} set=${this.set} />`;
 
     if (mobile) {

@@ -1,5 +1,6 @@
 // Рабочее приложение гостя в Telegram. Экраны и оформление общие с демо (js/), данные и заказы с сервера.
 import { html, render, Component } from '../js/vendor/preact-htm.js';
+import { cartTotal } from '../js/price.js';
 import { compute } from '../js/qara.js';
 import { PhoneApp } from '../js/views.js';
 import { ApiError, call } from './api.js';
@@ -18,16 +19,13 @@ const store = {
 };
 const savedCart = () => { const c = store.get('cart', []); return Array.isArray(c) ? c.filter((l) => l && typeof l.id === 'string' && l.n > 0) : []; };
 
-/** Сумма корзины по ценам меню; позиции, которых больше нет, не считаются */
-const cartSum = (cart, menu) => cart.reduce((a, l) => { const v = menu.items.find((i) => i.id === l.id)?.variants.find((x) => x.size === l.size); return a + (v ? (l.decaf && v.decaf != null ? v.decaf : v.price) * l.n : 0); }, 0);
-
 class App extends Component {
   constructor() {
     super();
     this.state = {
       phase: 'loading', data: null, offline: false,
       platform: 'telegram', season: 'winter', lang: 'kk', screen: 'home', stamps: 0, branch: 0,
-      cat: 'coffee', item: 'latte', size: undefined, decaf: false, qty: 1, cart: savedCart(), when: 0, useGift: true, meow: false,
+      cat: 'coffee', item: 'latte', size: undefined, decaf: false, addons: [], qty: 1, cart: savedCart(), when: 0, useGift: true, meow: false,
       order: null, history: null, agree: false, busy: false, notice: '', asking: false, wiping: false, vw: innerWidth, vh: innerHeight
     };
     this.data = null; // последний ответ сервера; state обновляется с задержкой, поэтому логика читает отсюда
@@ -48,7 +46,7 @@ class App extends Component {
   componentDidUpdate(_, prev) {
     const s = this.state;
     if (s.cart !== prev.cart) { store.set('cart', s.cart); if (s.notice) this.setState({ notice: '' }); }
-    if (s.phase === 'ready') tg.showBack(['product', 'cart', 'status', 'orders', 'onboard'].includes(s.screen));
+    if (s.phase === 'ready') tg.showBack(['product', 'cart', 'status', 'orders', 'news', 'onboard'].includes(s.screen));
     document.documentElement.lang = s.lang;
   }
 
@@ -73,9 +71,14 @@ class App extends Component {
       const was = old?.orders.find((p) => p.id === o.id);
       if (was && was.status !== o.status) tg.buzz(o.status === 'rejected' ? 'error' : 'success');
     }
+    // Цена сменилась, пока корзина открыта: предупреждаем, а не меняем сумму молча
+    const changed = (s) => {
+      if (!old || s.screen !== 'cart' || cartTotal(s.cart, old.menu, old.promo) === cartTotal(s.cart, data.menu, data.promo)) return {};
+      const x = texts(s.lang).err;
+      return { notice: data.promo?.now && !old.promo?.now ? x.evening : x.total_changed };
+    };
     this.setState((s) => ({
-      // Цена сменилась, пока корзина открыта: предупреждаем, а не меняем сумму молча
-      ...(old && d.menu && s.screen === 'cart' && cartSum(s.cart, old.menu) !== cartSum(s.cart, d.menu) ? { notice: texts(s.lang).err.total_changed } : {}),
+      ...changed(s),
       data, offline: false, season: data.menu.season, stamps: d.stamps, branch: d.branches.findIndex((b) => b.id === d.branch),
       order: s.order && (d.orders.find((o) => o.id === s.order.id) ?? s.order)
     }));
@@ -199,7 +202,7 @@ class App extends Component {
     const o = s.order;
     const st = { ...s, ...(o ? { orderNo: o.number, step: STEP[o.status] ?? 0, statusTitle: x.title[o.status] } : {}) };
     const v = compute(st, this.set, this.api, Math.round(s.vh / k), {
-      live: true, categories: d.menu.categories, items: d.menu.items, branches: d.branches, usual: d.usual,
+      live: true, categories: d.menu.categories, items: d.menu.items, addons: d.menu.addons, news: d.menu.news, promo: d.promo, branches: d.branches, usual: d.usual,
       insetTop: inset.top / k, insetBottom: inset.bottom / k, ownBack: !tg.hasBack
     });
     const shopText = v.emptyCart || v.shop.open ? '' : v.shop.text;
