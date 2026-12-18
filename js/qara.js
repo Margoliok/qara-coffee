@@ -143,7 +143,7 @@ export function compute(st, set, api, H0, data = DEMO) {
     birdTop: Math.min(up + (win ? (tgd ? 238 : an ? 232 : 206) : aut || spr ? (tgd ? 232 : an ? 226 : 196) : tgd ? 236 : an ? 236 : 208), statusH - 150),
     birdX: win ? [232, 196, 160][bird] : aut ? [200, 172, 146][bird] : spr ? [214, 180, 150][bird] : an ? [262, 218, 182][bird] : [244, 204, 168][bird],
     pad: live ? (hasCart ? 138 : 84) + inB : ios ? 108 : an ? (hasCart ? 180 : 112) : (hasCart ? 152 : 98), ctaPad: live ? 14 + inB : ios ? 32 : 26, navPad: live ? 6 + inB : 26, cartML: tg ? 0 : -12, bigW: an ? 400 : 350,
-    ios, an, tg, notTg: !tg, navIos: ios && tabs, navAndroid: an && tabs, navTg: tg && tabs, tabs, screen,
+    ios, an, tg, notTg: !tg || !!data.ownBack, navIos: ios && tabs, navAndroid: an && tabs, navTg: tg && tabs, tabs, screen,
     go: { onboard: go('onboard'), chat: go('chat'), home: go('home'), menu: go('menu'), garden: go('garden'), places: go('places'), cart: go('cart'), status: go('status') },
     swap: () => (api.setLang ? api.setLang(lang === 'kk' ? 'ru' : 'kk') : set({ lang: lang === 'kk' ? 'ru' : 'kk' })),
     headline: left > 0 ? L('Тағы ' + left + ' кофе, жетіншісі сыйлық', 'Ещё ' + left + ' кофе, седьмой в подарок') : L('Келесі кофе сізге сыйлық', 'Следующий кофе в подарок'),
