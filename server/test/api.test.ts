@@ -206,7 +206,7 @@ test('состояние для экранов: меню приходит оди
   assert.equal(changed.menu.items.find((i: any) => i.id === 'latte').stop, true);
   await barista.post('/stop', { item: 'latte', on: false });
   await barista.finish((await g.order()).body.id);
-  assert.deepEqual((await g.get('/state')).body.usual, [LATTE]);
+  assert.deepEqual((await g.get('/state')).body.usual, [{ ...LATTE, addons: [] }]);
 });
 
 test('панель: неверный PIN блокирует планшет, бариста не видит настройки', async () => {

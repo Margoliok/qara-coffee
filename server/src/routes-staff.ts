@@ -3,10 +3,11 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import { type Device, deviceByToken, hashPin, sha, type Staff, staffByToken } from './auth.ts';
 import { config } from './config.ts';
-import { one, rows, tx } from './db.ts';
+import { NEWS_PICS } from '../../js/demo-data.js';
+import { type Db, one, rows, tx } from './db.ts';
 import { AppError } from './errors.ts';
-import { endOfDay, startOfDay, validHours } from './hours.ts';
-import { categories, items, location, locations, season, SEASONS, shopState, type Variant } from './menu.ts';
+import { endOfDay, startOfDay, TIME, validHours } from './hours.ts';
+import { addons, allNews, categories, type Evening, evening, items, location, locations, saveSetting, season, SEASONS, shopState, type Variant } from './menu.ts';
 import { board, closedOrders, moveOrder, type Status } from './orders.ts';
 import { claimDevice, createDeviceCode, loginStaff, logAction, STAFF_HOURS, staffNames } from './staff.ts';
 import { REASONS } from './texts.ts';
@@ -25,6 +26,20 @@ const itemBody = body({
     type: 'array', minItems: 1, maxItems: 6,
     items: { type: 'object', additionalProperties: false, required: ['size', 'price', 'decaf'], properties: { size: { type: 'string', maxLength: 8, pattern: '^(|s|\\d{2,4})$' }, price, decaf: { anyOf: [{ type: 'null' }, price] } } }
   }
+});
+
+interface AddonInput { grp: string; kk: string; ru: string; price: number; active: boolean; items: string[] }
+const addonBody = body({ grp: { enum: ['milk', 'extra'] }, kk: name, ru: name, price, active: { type: 'boolean' }, items: { type: 'array', maxItems: 500, uniqueItems: true, items: { type: 'string', maxLength: 32 } } });
+
+interface NewsInput {
+  titleKk: string; titleRu: string; textKk: string; textRu: string; img: string; link: string; branch: string | null;
+  evening: boolean; published: boolean; startsOn: string | null; endsOn: string | null;
+}
+const longText = { type: 'string', minLength: 1, maxLength: 600, pattern: '\\S' };
+const day = { anyOf: [{ type: 'null' }, { type: 'string', format: 'date' }] };
+const newsBody = body({
+  titleKk: name, titleRu: name, textKk: longText, textRu: longText, img: { type: 'string', maxLength: 80 }, link: { type: 'string', maxLength: 40 },
+  branch: { anyOf: [{ type: 'null' }, { type: 'string', maxLength: 32 }] }, evening: { type: 'boolean' }, published: { type: 'boolean' }, startsOn: day, endsOn: day
 });
 
 export const staffRoutes = (pool: pg.Pool) => async (app: FastifyInstance) => {
@@ -109,7 +124,7 @@ export const staffRoutes = (pool: pg.Pool) => async (app: FastifyInstance) => {
   // ───── Меню и стоп-лист ─────
   app.get('/menu', async (req) => {
     const { device, staff } = await getStaff(req);
-    return { categories: await categories(pool), items: await items(pool, device.location_id, staff.role === 'manager') };
+    return { categories: await categories(pool), items: await items(pool, device.location_id, staff.role === 'manager'), addons: await addons(pool, device.location_id, staff.role === 'manager') };
   });
 
   app.post<{ Body: { item: string; on: boolean } }>('/stop', body({ item: { type: 'string', maxLength: 32 }, on: { type: 'boolean' } }), async (req) => {
@@ -117,6 +132,14 @@ export const staffRoutes = (pool: pg.Pool) => async (app: FastifyInstance) => {
     if (!await one(pool, 'select 1 from items where id = $1', [item])) throw new AppError('not_found', 404);
     await pool.query(on ? 'insert into stop_list (location_id, item_id) values ($1, $2) on conflict do nothing' : 'delete from stop_list where location_id = $1 and item_id = $2', [device.location_id, item]);
     await logAction(pool, staff.id, device.id, 'stop', { item, on });
+    return { ok: true };
+  });
+
+  app.post<{ Body: { addon: string; on: boolean } }>('/addon-stop', body({ addon: { type: 'string', maxLength: 32 }, on: { type: 'boolean' } }), async (req) => {
+    const { device, staff } = await getStaff(req), { addon, on } = req.body;
+    if (!await one(pool, 'select 1 from addons where id = $1', [addon])) throw new AppError('not_found', 404);
+    await pool.query(on ? 'insert into addon_stop (location_id, addon_id) values ($1, $2) on conflict do nothing' : 'delete from addon_stop where location_id = $1 and addon_id = $2', [device.location_id, addon]);
+    await logAction(pool, staff.id, device.id, 'addon_stop', { addon, on });
     return { ok: true };
   });
 
@@ -153,11 +176,106 @@ export const staffRoutes = (pool: pg.Pool) => async (app: FastifyInstance) => {
     return { id };
   });
 
+  // ───── Добавки ─────
+  async function saveAddon(c: pg.PoolClient, id: string, a: AddonInput) {
+    const done = await one(c, 'update addons set grp = $2, kk = $3, ru = $4, price = $5, active = $6 where id = $1 returning id', [id, a.grp, a.kk.trim(), a.ru.trim(), a.price, a.active]);
+    if (!done) throw new AppError('not_found', 404);
+    await c.query('delete from item_addons where addon_id = $1', [id]);
+    await c.query('insert into item_addons (item_id, addon_id) select id, $1 from items where id = any($2)', [id, a.items]);
+  }
+
+  app.put<{ Params: { id: string }; Body: AddonInput }>('/addons/:id', addonBody, async (req) => {
+    const { device, staff } = await getManager(req);
+    await tx(pool, async (c) => {
+      const before = await one(c, 'select price, active from addons where id = $1', [req.params.id]);
+      await saveAddon(c, req.params.id, req.body);
+      await logAction(c, staff.id, device.id, 'addon', { id: req.params.id, before, after: req.body });
+    });
+    return { ok: true };
+  });
+
+  app.post<{ Body: AddonInput }>('/addons', addonBody, async (req) => {
+    const { device, staff } = await getManager(req), id = 'a' + randomBytes(5).toString('hex'), a = req.body;
+    await tx(pool, async (c) => {
+      await c.query('insert into addons (id, grp, kk, ru, price, sort) values ($1,$2,$3,$4,$5,1000)', [id, a.grp, a.kk, a.ru, a.price]);
+      await saveAddon(c, id, a);
+      await logAction(c, staff.id, device.id, 'addon_new', { id, after: a });
+    });
+    return { id };
+  });
+
+  // ───── Новости ─────
+  const pictures = async (db: Db) => [...new Set([...NEWS_PICS, ...(await rows(db, 'select img from categories union select img from items order by img')).map((r) => r.img as string)])];
+
+  async function checkNews(n: NewsInput) {
+    if (n.startsOn && n.endsOn && n.endsOn < n.startsOn) throw new AppError('bad_dates', 400);
+    const cat = /^menu:(.+)$/.exec(n.link)?.[1];
+    const known = ['', 'garden', 'places'].includes(n.link) || (cat && await one(pool, 'select 1 from categories where id = $1', [cat]));
+    if (!known || !(await pictures(pool)).includes(n.img) || (n.branch && !await location(pool, n.branch))) throw new AppError('bad_request', 400);
+  }
+  const newsValues = (n: NewsInput) => [n.titleKk.trim(), n.titleRu.trim(), n.textKk.trim(), n.textRu.trim(), n.img, n.link, n.branch, n.evening, n.published, n.startsOn, n.endsOn];
+
+  app.get('/news', async (req) => {
+    await getManager(req);
+    return {
+      news: await allNews(pool), pictures: await pictures(pool), categories: await categories(pool),
+      locations: (await locations(pool)).map((l) => ({ id: l.id, ru: l.ru })), evening: await evening(pool)
+    };
+  });
+
+  app.post<{ Body: NewsInput }>('/news', newsBody, async (req) => {
+    const { device, staff } = await getManager(req), id = 'n' + randomBytes(5).toString('hex');
+    await checkNews(req.body);
+    // Новая новость встаёт первой
+    await pool.query(`insert into news (id, title_kk, title_ru, text_kk, text_ru, img, link, location_id, evening, published, starts_on, ends_on, sort)
+      select $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12, coalesce(min(sort), 0) - 1 from news`, [id, ...newsValues(req.body)]);
+    await logAction(pool, staff.id, device.id, 'news_new', { id, after: req.body });
+    return { id };
+  });
+
+  app.put<{ Params: { id: string }; Body: NewsInput }>('/news/:id', newsBody, async (req) => {
+    const { device, staff } = await getManager(req), { id } = req.params;
+    await checkNews(req.body);
+    const done = await one(pool, `update news set title_kk = $2, title_ru = $3, text_kk = $4, text_ru = $5, img = $6, link = $7, location_id = $8, evening = $9, published = $10, starts_on = $11, ends_on = $12
+      where id = $1 returning id`, [id, ...newsValues(req.body)]);
+    if (!done) throw new AppError('not_found', 404);
+    await logAction(pool, staff.id, device.id, 'news', { id, after: req.body });
+    return { ok: true };
+  });
+
+  app.post<{ Params: { id: string } }>('/news/:id/top', async (req) => {
+    const { device, staff } = await getManager(req), { id } = req.params;
+    if (!await one(pool, 'update news set sort = (select min(sort) - 1 from news) where id = $1 returning id', [id])) throw new AppError('not_found', 404);
+    await logAction(pool, staff.id, device.id, 'news_top', { id });
+    return { ok: true };
+  });
+
+  app.delete<{ Params: { id: string } }>('/news/:id', async (req) => {
+    const { device, staff } = await getManager(req);
+    const gone = await one(pool, 'delete from news where id = $1 returning *', [req.params.id]);
+    if (!gone) throw new AppError('not_found', 404);
+    await logAction(pool, staff.id, device.id, 'news_deleted', gone);
+    return { ok: true };
+  });
+
+  // ───── Настройки ─────
+  app.put<{ Body: Evening }>('/evening', body({
+    on: { type: 'boolean' }, percent: { type: 'integer', minimum: 1, maximum: 90 }, from: { type: 'string', pattern: TIME },
+    cats: { type: 'array', maxItems: 50, uniqueItems: true, items: { type: 'string', maxLength: 32 } }
+  }), async (req) => {
+    const { device, staff } = await getManager(req), b = req.body;
+    const known = (await categories(pool)).map((c) => c.id);
+    if (b.cats.some((c) => !known.includes(c)) || (b.on && !b.cats.length)) throw new AppError('bad_request', 400);
+    await saveSetting(pool, 'evening', b);
+    await logAction(pool, staff.id, device.id, 'evening', b);
+    return { ok: true };
+  });
+
   app.get('/settings', async (req) => {
     await getManager(req);
     const now = new Date();
     return {
-      season: await season(pool),
+      season: await season(pool), evening: await evening(pool), categories: await categories(pool),
       locations: (await locations(pool)).map((l) => ({ id: l.id, ru: l.ru, active: l.active, hours: l.hours, state: shopState(l, now) })),
       staff: await rows(pool, 'select id, name, role, active from staff order by active desc, name'),
       devices: await rows(pool, `select d.id, l.ru as shop, d.last_seen_at as "lastSeen" from devices d join locations l on l.id = d.location_id where d.token_hash is not null and not d.revoked order by d.id`)
@@ -166,7 +284,7 @@ export const staffRoutes = (pool: pg.Pool) => async (app: FastifyInstance) => {
 
   app.put<{ Body: { season: string } }>('/season', body({ season: { enum: SEASONS } }), async (req) => {
     const { device, staff } = await getManager(req);
-    await pool.query(`insert into settings (key, value) values ('season', $1) on conflict (key) do update set value = excluded.value`, [JSON.stringify(req.body.season)]);
+    await saveSetting(pool, 'season', req.body.season);
     await logAction(pool, staff.id, device.id, 'season', req.body);
     return { ok: true };
   });

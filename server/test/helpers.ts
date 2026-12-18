@@ -7,7 +7,7 @@ process.env.LOG_LEVEL = 'silent';
 process.env.APP_URL = 'https://qara.test/app';
 delete process.env.DEV_LOGIN;
 
-const ADMIN_URL = process.env.TEST_DATABASE_URL || 'postgres://qara:qara@127.0.0.1:54329/qara';
+export const ADMIN_URL = process.env.TEST_DATABASE_URL || 'postgres://qara:qara@127.0.0.1:54329/qara';
 
 /** Подписывает данные запуска так же, как это делает Telegram */
 export function sign(user: object, authDate = Math.floor(Date.now() / 1000), token = BOT_TOKEN) {
@@ -28,7 +28,7 @@ export async function setup() {
   url.pathname = '/' + name;
 
   const { createPool, migrate } = await import('../src/db.ts');
-  const { seed } = await import('../src/menu.ts');
+  const { saveSetting, seed } = await import('../src/menu.ts');
   const { buildApp } = await import('../src/app.ts');
   const { hashPin } = await import('../src/auth.ts');
   const { claimDevice, createDeviceCode } = await import('../src/staff.ts');
@@ -37,6 +37,8 @@ export async function setup() {
   await seed(pool);
   // Тест не зависит от времени суток: кофейня открыта круглосуточно
   await pool.query(`update locations set hours = '[["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"]]'`);
+  // По той же причине выключена вечерняя скидка: её проверяет extras.test.ts с заданным временем
+  await saveSetting(pool, 'evening', { on: false, percent: 20, from: '20:00', cats: [] });
   const app = await buildApp(pool);
 
   const call = async (method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, headers: Record<string, string>, payload?: object) => {

@@ -4,7 +4,7 @@ import { type Customer, customerByToken, openSession, upsertTelegramCustomer } f
 import { config, CONSENT_VERSION, PREP_MINUTES } from './config.ts';
 import { one, tx } from './db.ts';
 import { AppError } from './errors.ts';
-import { branches, menu } from './menu.ts';
+import { branches, location, menu, promo } from './menu.ts';
 import { ACTIVE, createOrder, currentOrders, moveOrder, type NewOrder, orderHistory, stampBalance, usualLines } from './orders.ts';
 import { normalizePhone, verifyInitData } from './telegram.ts';
 
@@ -41,6 +41,7 @@ export const guestRoutes = (pool: pg.Pool) => async (app: FastifyInstance) => {
     const m = await menu(pool, branch);
     return {
       branch, branches: shops, rev: m.rev, menu: m.rev === req.query.rev ? undefined : m,
+      promo: await promo(pool, (await location(pool, branch))!.hours, now),
       me: { name: c.first_name, phone: c.phone ? '•• ' + c.phone.slice(-4) : null, lang: c.lang, consent: !!c.consent_at, botBlocked: c.bot_blocked },
       stamps: await stampBalance(pool, c.id), usual: await usualLines(pool, c.id), orders: await currentOrders(pool, c.id),
       hasOrders: !!await one(pool, 'select 1 from orders where customer_id = $1 limit 1', [c.id]),
@@ -73,7 +74,7 @@ export const guestRoutes = (pool: pg.Pool) => async (app: FastifyInstance) => {
       total: { type: 'integer', minimum: 0 }, useGift: { type: 'boolean' },
       lines: {
         type: 'array', minItems: 1, maxItems: 20,
-        items: { type: 'object', additionalProperties: false, required: ['id', 'size', 'decaf', 'n'], properties: { id: str(32), size: str(16), decaf: { type: 'boolean' }, n: { type: 'integer', minimum: 1, maximum: 20 } } }
+        items: { type: 'object', additionalProperties: false, required: ['id', 'size', 'decaf', 'n'], properties: { id: str(32), size: str(16), decaf: { type: 'boolean' }, n: { type: 'integer', minimum: 1, maximum: 20 }, addons: { type: 'array', maxItems: 10, uniqueItems: true, items: str(32) } } }
       }
     }, ['key', 'branch', 'inMinutes', 'total', 'useGift', 'lines']),
     config: { rateLimit: { max: 20, timeWindow: '1 minute' } }

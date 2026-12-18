@@ -11,21 +11,37 @@ function astana(at: Date) {
   return { minute: min - day * DAY, weekday: (((day + 3) % 7) + 7) % 7 }; // 1 января 1970: четверг; неделя с понедельника
 }
 
-/** Сколько минут осталось до закрытия; 0, если закрыто. Понимает смены за полночь. */
-export function minutesToClose(hours: DayHours[], at: Date): number {
+/** Текущая смена в минутах от полуночи дня, когда она началась. Понимает смены за полночь. */
+function shift(hours: DayHours[], at: Date) {
   const { minute, weekday } = astana(at);
-  const span = ([from, to]: [string, string]) => { const a = toMin(from), b = toMin(to); return [a, b > a ? b : b + DAY] as const; };
+  const span = ([from, to]: [string, string]) => { const open = toMin(from), b = toMin(to); return { open, close: b > open ? b : b + DAY }; };
   const today = hours[weekday], prev = hours[(weekday + 6) % 7];
-  if (today) { const [a, b] = span(today); if (minute >= a && minute < b) return b - minute; }
-  if (prev) { const b = span(prev)[1]; if (minute + DAY < b) return b - minute - DAY; }
-  return 0;
+  if (today) { const s = span(today); if (minute >= s.open && minute < s.close) return { ...s, now: minute }; }
+  if (prev) { const s = span(prev); if (minute + DAY < s.close) return { ...s, now: minute + DAY }; }
+  return null;
 }
+
+/** Сколько минут осталось до закрытия; 0, если закрыто */
+export function minutesToClose(hours: DayHours[], at: Date): number {
+  const s = shift(hours, at);
+  return s ? s.close - s.now : 0;
+}
+
+/** Наступило ли в текущей смене время from. После полуночи вечер продолжается до закрытия. */
+export function isEvening(hours: DayHours[], from: string, at: Date): boolean {
+  const s = shift(hours, at), start = toMin(from);
+  return !!s && s.now >= (start < s.open ? start + DAY : start);
+}
+
+export const TIME = '^([01]\\d|2[0-3]):[0-5]\\d$';
 
 export function todayHours(hours: DayHours[], at: Date): string {
   const h = hours[astana(at).weekday];
   return h ? `${h[0]}–${h[1]}` : '';
 }
 
+/** Сегодняшняя дата в Астане: 2026-12-31 */
+export const today = (at: Date) => new Date(at.getTime() + OFFSET_MIN * 60_000).toISOString().slice(0, 10);
 /** Ближайшая полночь в Астане */
 export const endOfDay = (at: Date) => new Date((Math.floor(at.getTime() / 60_000) + DAY - astana(at).minute) * 60_000);
 /** Начало текущих суток в Астане */

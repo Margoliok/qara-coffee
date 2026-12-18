@@ -54,13 +54,57 @@ const PLACES = [
   ['Әл-Фараби, 34', 'Аль-Фараби, 34', 'Әл-Фараби, 34', 'Аль-Фараби, 34', 'Nova City 8, жаңа кофехана', 'Nova City 8, новая кофейня']
 ];
 
+// Добавки: id, группа (milk: выбирают одно, extra: сколько угодно), название (kk, ru), цена.
+// Цены тестовые. На сервере добавки выключены, пока управляющий не подтвердит цены.
+const ADDONS = [
+  ['oat', 'milk', 'Сұлы сүті', 'Овсяное молоко', 300],
+  ['coconut', 'milk', 'Кокос сүті', 'Кокосовое молоко', 300],
+  ['almond', 'milk', 'Бадам сүті', 'Миндальное молоко', 300],
+  ['vanilla', 'extra', 'Ваниль сиропы', 'Ванильный сироп', 200],
+  ['caramel', 'extra', 'Карамель сиропы', 'Карамельный сироп', 200],
+  ['hazelnut', 'extra', 'Жаңғақ сиропы', 'Ореховый сироп', 200],
+  ['shot', 'extra', 'Эспрессо порциясы', 'Порция эспрессо', 250]
+];
+const MILK = ['oat', 'coconut', 'almond'], SYRUP = ['vanilla', 'caramel', 'hazelnut'];
+const FITS = {
+  latte: [...MILK, ...SYRUP, 'shot'], cappuccino: [...MILK, ...SYRUP, 'shot'], raf: [...MILK, ...SYRUP, 'shot'], icelatte: [...MILK, ...SYRUP, 'shot'],
+  matcha: [...MILK, ...SYRUP], icematcha: [...MILK, ...SYRUP], cocoa: [...MILK, ...SYRUP],
+  americano: [...SYRUP, 'shot'], iceamericano: [...SYRUP, 'shot'], bumble: ['shot']
+};
+
+// Новости. link: garden, places, menu:<раздел> или пусто. branch: о какой кофейне речь.
+// evening: новость о вечерней скидке, {from}, {percent} и {cats} берутся из её настроек.
+const NEWS = [
+  { id: 'evening', img: 'assets/img/2295a6f97331eec0082bbaabe21e08b6.webp', link: 'menu:crois', branch: null, evening: true,
+    titleKk: '{from}-ден кейін −{percent}%', titleRu: 'После {from} скидка {percent}%',
+    textKk: 'Күн сайын {from}-ден жабылғанға дейін бағасы төмен: {cats}. Тапсырыс бергенде жеңілдік өзі есептеледі.',
+    textRu: 'Каждый день с {from} до закрытия дешевле: {cats}. Скидка посчитается сама, когда вы оформите заказ.' },
+  { id: 'nova', img: 'assets/img/27e4d482eda3159361c250b47595c0dc.webp', link: 'places', branch: 'b4', evening: false,
+    titleKk: 'Nova City-де жаңа кофехана', titleRu: 'Новая кофейня в Nova City',
+    textKk: 'Мекенжайы: Әл-Фараби, 34, Nova City 8. Танысуға келіңіз!',
+    textRu: 'Адрес: Аль-Фараби, 34, Nova City 8. Заходите познакомиться!' },
+  { id: 'cat', img: 'assets/img/918dd2479956234fc50b907560b00eb2.webp', link: 'places', branch: 'b2', evening: false,
+    titleKk: 'Кофеханада мысық тұрады', titleRu: 'В кофейне живёт кот',
+    textKk: 'Мысығымыз Керей, Жәнібек хандар көшесіндегі 44-үйде тұрады. Кофе ішіп, оны сипап кетіңіз.',
+    textRu: 'Наш кот живёт на Керей, Жанибек хандар, 44. Приходите выпить кофе и погладить его.' },
+  { id: 'seventh', img: 'assets/img/0b763b3ba8b7341e4de67bef325856f9.webp', link: 'garden', branch: null, evening: false,
+    titleKk: 'Жетінші кофе сыйлық', titleRu: 'Седьмой кофе в подарок',
+    textKk: 'Қосымша арқылы алты кофе алсаңыз, жетіншісі тегін. Бонус тапсырысты алған кезде қосылады.',
+    textRu: 'Купите через приложение шесть кофе, и седьмой бесплатно. Бонус приходит, когда вы забираете заказ.' }
+];
+/** Рисунки для новостей помимо фотографий меню */
+export const NEWS_PICS = [...new Set([...NEWS.map((n) => n.img), 'assets/img/72d3c4eed65ff55963a6375e729a2316.webp', 'assets/img/a65c9b316dbefe8a30a7a5edfce8d754.webp', 'assets/img/29e44d7ac8c2f5f53f42a73e6e8713ad.webp', 'assets/img/fc7782821eba4fcc50af351888d45cff.webp'])];
+
 const sizes = (p, dec) => (typeof p === 'number'
   ? [{ size: '', price: p, decaf: null }]
   : Object.keys(p).map((size) => ({ size, price: p[size], decaf: dec?.[size] ?? null })));
 
 export const DEMO = {
   categories: CATS.map(([id, kk, ru, img, color]) => ({ id, kk, ru, img, color })),
-  items: ITEMS.map(([id, cat, kk, ru, img, p, color, dec]) => ({ id, cat, kk, ru, img, color, stamp: cat === 'coffee', stop: false, variants: sizes(p, dec) })),
+  items: ITEMS.map(([id, cat, kk, ru, img, p, color, dec]) => ({ id, cat, kk, ru, img, color, stamp: cat === 'coffee', stop: false, variants: sizes(p, dec), addons: FITS[id] || [] })),
+  addons: ADDONS.map(([id, grp, kk, ru, price]) => ({ id, grp, kk, ru, price, stop: false })),
+  news: NEWS,
+  evening: { on: true, percent: 20, from: '20:00', cats: ['crois', 'dess', 'food'] },
   branches: PLACES.map(([kk, ru, shortKk, shortRu, noteKk, noteRu], i) => ({ id: 'b' + (i + 1), kk, ru, shortKk, shortRu, noteKk, noteRu, cat: i === 1 })),
-  usual: [{ id: 'latte', size: '450', decaf: false, n: 1 }, { id: 'cr3', size: '', decaf: false, n: 1 }]
+  usual: [{ id: 'latte', size: '450', decaf: false, addons: [], n: 1 }, { id: 'cr3', size: '', decaf: false, addons: [], n: 1 }]
 };
