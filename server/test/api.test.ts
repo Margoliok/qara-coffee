@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, test } from 'node:test';
 import { type Env, setup, sign } from './helpers.ts';
-import { saveContact } from '../src/bot.ts';
+import { createBot, saveContact, sender } from '../src/bot.ts';
 import { flushOutbox, type Outgoing, raiseAlerts, SendError } from '../src/outbox.ts';
 
 let env: Env, barista: Awaited<ReturnType<Env['panel']>>;
@@ -310,4 +310,39 @@ test('наружу отдаются только файлы приложения
     assert.equal((await env.app.inject({ url })).statusCode, 404, url);
   }
   assert.equal((await env.app.inject({ url: '/js/qara.js' })).statusCode, 200);
+});
+
+test('бот: приветствие с кнопкой, контакт, блокировка и ответы Telegram', async () => {
+  const bot = createBot(env.pool, '1:test');
+  bot.botInfo = { id: 1, is_bot: true, first_name: 'Qara', username: 'qara_bot' } as any;
+  const calls: { method: string; payload: any }[] = [];
+  let fail: object | null = null;
+  bot.api.config.use(async (_prev, method, payload) => { calls.push({ method, payload }); return (fail ?? { ok: true, result: true }) as any; });
+  const from = { id: 5001, is_bot: false, first_name: 'Дана', language_code: 'ru' }, chat = { id: 5001, type: 'private', first_name: 'Дана' };
+  let n = 0;
+  const send = (m: object) => bot.handleUpdate({ update_id: ++n, message: { message_id: n, date: 1, from, chat, ...m } } as any);
+
+  await send({ text: '/start', entities: [{ type: 'bot_command', offset: 0, length: 6 }] });
+  assert.match(calls[0]!.payload.text, /^Привет!/);
+  assert.equal(calls[0]!.payload.reply_markup.inline_keyboard[0][0].web_app.url, 'https://qara.test/app');
+  assert.equal(calls[1]!.method, 'setChatMenuButton');
+
+  const phone = async () => (await env.pool.query('select phone, bot_blocked from customers where telegram_id = 5001')).rows[0];
+  await send({ contact: { phone_number: '77010000000', first_name: 'Чужой', user_id: 7 } });
+  assert.equal((await phone()).phone, null);
+  await send({ contact: { phone_number: '77012223344', first_name: 'Дана', user_id: 5001 } });
+  assert.equal((await phone()).phone, '+77012223344');
+
+  const member = (status: string) => ({ user: bot.botInfo, status });
+  await bot.handleUpdate({ update_id: ++n, my_chat_member: { chat, from, date: 1, old_chat_member: member('member'), new_chat_member: member('kicked') } } as any);
+  assert.equal((await phone()).bot_blocked, true);
+
+  const kind = async (error_code: number, parameters = {}) => {
+    fail = { ok: false, error_code, description: 'x', parameters };
+    return sender(bot)({ chat_id: 5001, text: 'т', button: null }).then(() => null, (e: SendError) => [e.kind, e.afterS]);
+  };
+  assert.deepEqual(await kind(403), ['blocked', undefined]);
+  assert.deepEqual(await kind(429, { retry_after: 7 }), ['retry', 8]);
+  assert.deepEqual(await kind(502), ['retry', undefined]);
+  assert.deepEqual(await kind(400), ['fatal', undefined]);
 });

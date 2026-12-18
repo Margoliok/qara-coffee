@@ -4,6 +4,7 @@ import pg from 'pg';
 export const BOT_TOKEN = '123456:TEST';
 process.env.BOT_TOKEN = BOT_TOKEN;
 process.env.LOG_LEVEL = 'silent';
+process.env.APP_URL = 'https://qara.test/app';
 delete process.env.DEV_LOGIN;
 
 const ADMIN_URL = process.env.TEST_DATABASE_URL || 'postgres://qara:qara@127.0.0.1:54329/qara';

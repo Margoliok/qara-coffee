@@ -35,7 +35,10 @@ if (bot) {
   // Опрос вместо вебхука; если Telegram недоступен, пробуем снова, сайт и панель продолжают работать
   void every(10_000, 'bot', () => bot.start({ allowed_updates: ['message', 'my_chat_member'], onStart: () => app.log.info('bot started') }));
   void every(1000, 'outbox', () => flushOutbox(pool, sender(bot)));
-  void every(30_000, 'alerts', () => raiseAlerts(pool));
+  void every(30_000, 'alerts', async () => {
+    if (!bot.isInited()) app.log.warn('Telegram не отвечает: сообщения ждут в очереди, заказы работают');
+    await raiseAlerts(pool);
+  });
 } else {
   app.log.warn('BOT_TOKEN не задан: бот выключен, гости не получают сообщений');
 }
