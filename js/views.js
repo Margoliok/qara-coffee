@@ -4,11 +4,11 @@ import { html, useEffect, useRef } from './vendor/preact-htm.js';
 const F = "'Golos Text', sans-serif";
 const SERIF = 'Piazzolla, Georgia, serif';
 
-const Flakes = ({ v }) => v.flakes.map((k, i) => html`<span key=${'f' + i} aria-hidden="true" class="flake" style=${`left:${k.x};width:${k.s}px;height:${k.h}px;border-radius:${k.r};background:${k.c};animation:qaraSnow ${k.t} linear ${k.d} infinite`}></span>`);
+export const Flakes = ({ v }) => v.flakes.map((k, i) => html`<span key=${'f' + i} aria-hidden="true" class="flake" style=${`left:${k.x};width:${k.s}px;height:${k.h}px;border-radius:${k.r};background:${k.c};animation:qaraSnow ${k.t} linear ${k.d} infinite`}></span>`);
 
 const Meow = ({ v }) => v.meow ? html`<span class="meow">Мияу!</span>` : null;
 
-const Cat = ({ v, pos }) => html`<button type="button" onClick=${v.petCat} aria-label=${v.t.petCat} class="cat" style=${`left:${pos.x}px;top:${pos.y}px;width:${pos.w}px`}><img src=${v.im.cat} alt="" style="width:100%;display:block" /><${Meow} v=${v} /></button>`;
+export const Cat = ({ v, pos }) => html`<button type="button" onClick=${v.petCat} aria-label=${v.t.petCat} class="cat" style=${`left:${pos.x}px;top:${pos.y}px;width:${pos.w}px`}><img src=${v.im.cat} alt="" style="width:100%;display:block" /><${Meow} v=${v} /></button>`;
 
 const Back = ({ v, onClick, round }) => html`<button type="button" onClick=${onClick} aria-label=${v.t.back} style=${round ? `position:absolute;left:12px;top:${v.top}px;width:48px;height:48px;border:0;border-radius:24px;background:${v.th.paper};display:grid;place-items:center;cursor:pointer` : 'width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;flex:none'}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#10301B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d=${v.backIcon} /></svg></button>`;
 
@@ -77,15 +77,16 @@ function Home({ v }) {
       </button>`}
       ${v.kitty && html`<${Cat} v=${v} pos=${v.catHome} />`}
     </div>
-    <div style=${`background:${v.th.strip};padding:14px 14px 14px 10px;display:flex;align-items:center;gap:6px`}>
-      <div style="position:relative;width:132px;height:92px;flex:none"><img src="assets/img/97171160a9a2236e0a8944a2ff9ee3af.webp" alt="" style="position:absolute;left:46px;top:-6px;width:92px" /><img src="assets/img/2ca2d2bdf4e06b305fa566197eb1ca7e.webp" alt="" style="position:absolute;left:-4px;top:4px;width:92px" /></div>
-      <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">${v.t.usual}</div><div style="font-size:16px;font-weight:600;line-height:1.2">${v.t.usualWhat}</div></div>
-      <button type="button" class="press" onClick=${v.addUsual} style=${`flex:none;height:48px;padding:0 16px;border:0;border-radius:${v.rs}px;background:#10301B;color:#FFFDF3;font:600 16px ${F};white-space:nowrap;cursor:pointer`}>2 250 ₸</button>
-    </div>
-    <button type="button" onClick=${v.toCoffee} style=${`position:relative;box-sizing:border-box;display:block;width:100%;height:178px;border:0;padding:20px;overflow:hidden;background:${v.th.banner};color:#FFFDF3;text-align:left;font-family:${F};cursor:pointer`}>
+    ${v.live && v.homeExtra}
+    ${v.usual && html`<div style=${`background:${v.th.strip};padding:14px 14px 14px 10px;display:flex;align-items:center;gap:6px`}>
+      <div style="position:relative;width:132px;height:92px;flex:none">${v.usual.imgs[1] && html`<img src=${v.usual.imgs[1]} alt="" style="position:absolute;left:46px;top:-6px;width:92px" />`}<img src=${v.usual.imgs[0]} alt="" style=${`position:absolute;left:${v.usual.imgs[1] ? -4 : 18}px;top:4px;width:92px`} /></div>
+      <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">${v.t.usual}</div><div style="font-size:16px;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${v.usual.what}</div></div>
+      <button type="button" class="press" onClick=${v.addUsual} style=${`flex:none;height:48px;padding:0 16px;border:0;border-radius:${v.rs}px;background:#10301B;color:#FFFDF3;font:600 16px ${F};white-space:nowrap;cursor:pointer`}>${v.usual.sum}</button>
+    </div>`}
+    ${v.promo && html`<button type="button" onClick=${v.openPromo} style=${`position:relative;box-sizing:border-box;display:block;width:100%;height:178px;border:0;padding:20px;overflow:hidden;background:${v.th.banner};color:#FFFDF3;text-align:left;font-family:${F};cursor:pointer`}>
       <img src=${v.im.promo} alt="" style="position:absolute;right:-22px;top:-8px;width:216px" />
-      <span style="position:absolute;left:20px;top:20px;width:190px;display:flex;flex-direction:column;gap:6px"><span style="font-size:14px;font-weight:600;color:#F9DB72">${v.t.winter}</span><span style=${`font-family:${SERIF};font-weight:800;font-size:33px;line-height:.95`}>${v.t.flower}</span><span style="font-size:15px;line-height:1.3;width:165px">${v.t.flowerSub}</span></span>
-    </button>
+      <span style="position:absolute;left:20px;top:20px;width:190px;display:flex;flex-direction:column;gap:6px"><span style="font-size:14px;font-weight:600;color:#F9DB72">${v.t.winter}</span><span style=${`font-family:${SERIF};font-weight:800;font-size:33px;line-height:.95`}>${v.t.flower}</span><span style="font-size:15px;line-height:1.3;width:165px">${v.promoSub}</span></span>
+    </button>`}
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
       ${v.cats.map((c) => html`<button type="button" key=${c.id} onClick=${c.open} style=${`position:relative;height:158px;border:0;padding:0;overflow:hidden;background:${c.bg};color:${c.fg};cursor:pointer`}><span style=${`position:absolute;left:16px;top:14px;right:10px;text-align:left;font-family:${SERIF};font-weight:800;font-size:22px;line-height:1`}>${c.name}</span><img src=${c.img} alt="" style="position:absolute;right:-8px;bottom:-14px;width:124px" /></button>`)}
     </div>
@@ -104,7 +105,7 @@ function Menu({ v }) {
     </div>
     <div class="scroll" style="flex:1;min-height:0;background:#0C4A24" key=${'menu-' + v.cats.find((c) => c.on)?.id}>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
-        ${v.items.map((i) => html`<button type="button" key=${i.id} onClick=${i.open} style=${`position:relative;height:206px;border:0;padding:0;overflow:hidden;background:${i.bg};color:${i.fg};text-align:left;font-family:${F};cursor:pointer`}>
+        ${v.items.map((i) => html`<button type="button" key=${i.id} onClick=${i.open} style=${`${i.stop ? 'opacity:.55;' : ''}position:relative;height:206px;border:0;padding:0;overflow:hidden;background:${i.bg};color:${i.fg};text-align:left;font-family:${F};cursor:pointer`}>
           <svg aria-hidden="true" width="46" height="46" viewBox="-50 -80 100 80" style="position:absolute;right:6px;top:6px;opacity:.5"><path d=${v.horn} fill="none" stroke=${i.orn} stroke-width="8" stroke-linecap="round" /></svg>
           <img src=${i.img} alt="" style="position:absolute;left:50%;top:4px;width:138px;margin-left:-69px" />
           <span style="position:absolute;left:14px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600;line-height:1.15">${i.name}</span><span style="font-size:15px">${i.price}</span></span>
@@ -137,7 +138,7 @@ function Product({ v }) {
           <span style="min-width:18px;text-align:center;font-weight:600;font-size:18px" aria-live="polite">${v.qty}</span>
           <button type="button" onClick=${v.inc} aria-label="+1" style=${`width:44px;height:56px;border:0;background:none;font:600 24px ${F};color:#10301B;cursor:pointer`}>+</button>
         </div>
-        <button type="button" class="press" onClick=${v.add} style=${`flex:1;height:56px;border:0;border-radius:${v.r}px;background:#0C4A24;color:#FFFDF3;font:600 17px ${F};white-space:nowrap;cursor:pointer`}>${v.addLabel}</button>
+        <button type="button" class="press" onClick=${v.add} disabled=${p.stop} style=${`flex:1;height:56px;border:0;border-radius:${v.r}px;background:${p.stop ? '#8A9A78' : '#0C4A24'};color:#FFFDF3;font:600 17px ${F};white-space:nowrap;cursor:pointer`}>${p.stop ? v.t.noStock : v.addLabel}</button>
       </div>
     </div>
   </div>`;
@@ -153,7 +154,7 @@ function Cart({ v }) {
       </div>
       ${v.cart.map((l) => html`<div key=${l.key} style=${`display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1.5px solid ${v.th.line}`}>
         <div style=${`flex:none;width:70px;height:70px;background:${l.bg};display:grid;place-items:center`}><img src=${l.img} alt="" style="width:66px" /></div>
-        <div style="flex:1;min-width:0"><div style="font-weight:600;line-height:1.2">${l.name}</div><div style="font-size:14px;color:#3E5A45">${l.opt}</div><div style="font-weight:600;margin-top:2px">${l.sum}</div></div>
+        <div style="flex:1;min-width:0"><div style="font-weight:600;line-height:1.2">${l.name}</div><div style="font-size:14px;color:#3E5A45">${l.opt}</div>${l.stop && html`<div style="font-size:14px;font-weight:600;color:#B3291E">${v.t.noStock}</div>`}<div style="font-weight:600;margin-top:2px">${l.sum}</div></div>
         <div style="flex:none;display:flex;align-items:center">
           <button type="button" onClick=${l.dec} aria-label="−1" style=${`width:44px;height:44px;border:0;background:none;font:600 22px ${F};color:#10301B;cursor:pointer`}>−</button>
           <span style="min-width:14px;text-align:center;font-weight:600">${l.n}</span>
@@ -165,11 +166,12 @@ function Cart({ v }) {
       <button type="button" onClick=${v.go.places} style=${`width:100%;min-height:52px;border:0;border-radius:${v.rs}px;background:${v.th.soft};padding:8px 14px 8px 8px;display:flex;align-items:center;gap:10px;font:600 16px ${F};color:#10301B;text-align:left;cursor:pointer`}><img src=${v.branchImg} alt="" style=${`width:${v.branchW}px`} /><span style="flex:1">${v.branch.name}</span><svg aria-hidden="true" width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="#10301B" stroke-width="2.4"><path d="m1.5 1.5 6 6-6 6" /></svg></button>
       <div style="display:flex;gap:8px;margin-top:8px">${v.times.map((x, i) => html`<button type="button" key=${'w' + i} onClick=${x.pick} aria-pressed=${String(x.on)} style=${`flex:1;height:46px;border:2px solid #0C4A24;border-radius:${v.rs}px;background:${x.bg};color:${x.fg};font:600 15px ${F};cursor:pointer`}>${x.label}</button>`)}</div>
       <h2 style="margin:18px 0 0;font-size:15px;font-weight:600">${v.t.payBy}</h2>
-      ${v.pays.map((x, i) => html`<button type="button" key=${'p' + i} onClick=${x.pick} aria-pressed=${String(x.on)} style=${`width:100%;height:50px;border:0;border-bottom:1.5px solid ${v.th.line};background:none;padding:0;display:flex;align-items:center;gap:12px;font:500 17px ${F};color:#10301B;cursor:pointer`}><span style=${`box-sizing:border-box;width:24px;height:24px;border-radius:12px;border:${x.ring} solid #0C4A24;background:#FFFDF3;flex:none`}></span>${x.label}</button>`)}
+      ${v.live ? html`<div style="padding:8px 0 4px;font-size:17px;font-weight:500">${v.t.payOnPickup}</div>` : v.pays.map((x, i) => html`<button type="button" key=${'p' + i} onClick=${x.pick} aria-pressed=${String(x.on)} style=${`width:100%;height:50px;border:0;border-bottom:1.5px solid ${v.th.line};background:none;padding:0;display:flex;align-items:center;gap:12px;font:500 17px ${F};color:#10301B;cursor:pointer`}><span style=${`box-sizing:border-box;width:24px;height:24px;border-radius:12px;border:${x.ring} solid #0C4A24;background:#FFFDF3;flex:none`}></span>${x.label}</button>`)}
     </div>
     <div style=${`flex:none;padding:12px 20px ${v.ctaPad}px;background:${v.th.paper}`}>
-      ${v.gift && html`<div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px;color:#B3291E"><span>${v.t.gift}</span><span>−${v.giftSum}</span></div>`}
-      <button type="button" class="press" onClick=${v.pay} style=${`width:100%;height:58px;border:0;border-radius:${v.r}px;background:#0C4A24;color:#FFFDF3;font:600 18px ${F};cursor:pointer`}>${v.emptyCart ? v.t.toMenu : v.payLabel}</button>
+      ${v.giftReady && html`<button type="button" role="switch" aria-checked=${String(v.gift)} aria-label=${v.t.useGift} onClick=${v.flipGift} style=${`width:100%;min-height:44px;padding:0;border:0;background:none;display:flex;align-items:center;gap:10px;font:600 16px ${F};margin-bottom:6px;color:#B3291E;cursor:pointer`}><span style="flex:1;text-align:left">${v.t.gift}</span><span style=${v.gift ? '' : 'text-decoration:line-through;opacity:.6'}>−${v.giftSum}</span><span style=${`position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:${v.gift ? '#1F7A3C' : '#8A9A78'}`}><span style=${`position:absolute;top:4px;left:${v.gift ? 22 : 4}px;width:20px;height:20px;border-radius:10px;background:#FFFDF3;transition:left .18s`}></span></span></button>`}
+      ${v.notice && html`<div role="alert" style="margin-bottom:10px;font-weight:600;line-height:1.3;color:#B3291E">${v.notice}</div>`}
+      <button type="button" class="press" onClick=${v.pay} disabled=${!!v.payOff} style=${`width:100%;height:58px;border:0;border-radius:${v.r}px;background:${v.payOff ? '#8A9A78' : '#0C4A24'};color:#FFFDF3;font:600 18px ${F};cursor:pointer`}>${v.emptyCart ? v.t.toMenu : v.payLabel}</button>
     </div>
   </div>`;
 }
@@ -191,8 +193,8 @@ function Status({ v }) {
       </div>
     </div>
     <div style="flex:1;min-height:0;padding:14px 20px 0;display:flex;flex-direction:column;gap:16px;overflow-y:auto">
-      <div style="display:flex;gap:8px">${v.steps.map((s, i) => html`<div key=${'st' + i} style=${`flex:1;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:${s.fg}`}><span style=${`height:8px;border-radius:4px;background:${s.bar};transition:background .4s`}></span>${s.label}</div>`)}</div>
-      <div style=${`display:flex;gap:16px;align-items:center;background:${v.th.card};color:#10301B;border-radius:${v.rs}px;padding:14px`}><${Qr} v=${v} size="116" label=${'QR ' + v.orderNo} /><div style="display:flex;flex-direction:column;gap:6px"><div style="font-weight:600;line-height:1.25">${v.t.showCode}</div><div style="font-size:15px;line-height:1.3">${v.branch.name}</div></div></div>
+      ${!v.hideSteps && html`<div style="display:flex;gap:8px">${v.steps.map((s, i) => html`<div key=${'st' + i} style=${`flex:1;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:${s.fg}`}><span style=${`height:8px;border-radius:4px;background:${s.bar};transition:background .4s`}></span>${s.label}</div>`)}</div>`}
+      ${v.live ? v.statusCard : html`<div style=${`display:flex;gap:16px;align-items:center;background:${v.th.card};color:#10301B;border-radius:${v.rs}px;padding:14px`}><${Qr} v=${v} size="116" label=${'QR ' + v.orderNo} /><div style="display:flex;flex-direction:column;gap:6px"><div style="font-weight:600;line-height:1.25">${v.t.showCode}</div><div style="font-size:15px;line-height:1.3">${v.branch.name}</div></div></div>`}
     </div>
     <div style=${`flex:none;padding:12px 20px ${v.ctaPad}px`}><button type="button" class="press" onClick=${v.go.garden} style=${`width:100%;height:58px;border:0;border-radius:${v.r}px;background:#F5C433;color:#10301B;font:600 18px ${F};cursor:pointer`}>${v.t.seeGarden}</button></div>
   </div>`;
@@ -214,7 +216,7 @@ function Garden({ v }) {
     </div>
     <div style=${`padding:16px 20px ${v.pad}px;display:flex;flex-direction:column;gap:16px`}>
       <div><div style=${`font-family:${SERIF};font-weight:800;font-size:25px;line-height:1.05;color:${v.th.gHi}`}>${v.leftLine}</div><p style="margin:6px 0 0;font-size:16px">${v.t.rule}</p></div>
-      <div style=${`display:flex;gap:16px;align-items:center;background:${v.th.card};color:#10301B;border-radius:${v.rs}px;padding:12px 14px`}><${Qr} v=${v} size="84" label="QR" /><div style="font-weight:600;line-height:1.3">${v.t.atDesk}</div></div>
+      ${!v.live && html`<div style=${`display:flex;gap:16px;align-items:center;background:${v.th.card};color:#10301B;border-radius:${v.rs}px;padding:12px 14px`}><${Qr} v=${v} size="84" label="QR" /><div style="font-weight:600;line-height:1.3">${v.t.atDesk}</div></div>`}
     </div>
   </div>`;
 }
@@ -226,7 +228,7 @@ function Places({ v }) {
     ${v.places.map((x, i) => html`<div key=${'pl' + i} style=${`display:flex;align-items:center;gap:12px;padding:14px 20px 14px 14px;background:${x.bg}`}>
       <div style=${`position:relative;width:84px;height:${x.h}px;flex:none`}><img src=${v.im.yurt} alt="" style="position:absolute;left:0;bottom:0;width:84px;display:block" />${x.kit && html`<button type="button" onClick=${v.petCat} aria-label=${v.t.petCat} class="cat" style="left:22px;bottom:-8px;width:64px"><img src=${v.im.cat} alt="" style="width:100%;display:block" /><${Meow} v=${v} /></button>`}</div>
       <div style="flex:1;min-width:0"><div style=${`font-family:${SERIF};font-weight:800;font-size:21px;line-height:1.05;color:#0C3A1D`}>${x.name}</div><div style="font-size:14px;margin-top:3px">${x.note}</div></div>
-      <button type="button" onClick=${x.pick} aria-pressed=${String(x.on)} style=${`flex:none;height:44px;padding:0 14px;border:2px solid #0C4A24;border-radius:${v.rs}px;background:${x.bbg};color:${x.bfg};font:600 15px ${F};cursor:pointer`}>${x.act}</button>
+      ${!x.soon && html`<button type="button" onClick=${x.pick} aria-pressed=${String(x.on)} style=${`flex:none;height:44px;padding:0 14px;border:2px solid #0C4A24;border-radius:${v.rs}px;background:${x.bbg};color:${x.bfg};font:600 15px ${F};cursor:pointer`}>${x.act}</button>`}
     </div>`)}
     <div style=${`height:${v.pad}px`}></div>
   </div>`;
@@ -286,7 +288,7 @@ function NavAndroid({ v }) {
 }
 
 function NavTg({ v }) {
-  return html`<div style=${`position:absolute;left:0;right:0;bottom:0;background:${v.th.paper};border-top:1.5px solid ${v.th.line};padding-bottom:26px`}>
+  return html`<div style=${`position:absolute;left:0;right:0;bottom:0;background:${v.th.paper};border-top:1.5px solid ${v.th.line};padding-bottom:${v.navPad}px`}>
     <nav style="height:58px;display:flex">
       ${v.nav.map((n) => html`<button type="button" key=${n.id} onClick=${n.go} aria-current=${n.cur} style=${`flex:1;min-width:0;border:0;padding:0;background:none;color:${n.tfg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:600 12px ${F};cursor:pointer`}><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke=${n.tfg} stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d=${n.d} /></svg>${n.label}</button>`)}
     </nav>
@@ -303,13 +305,14 @@ function TgTop({ v }) {
 
 const SCREEN_VIEWS = { onboard: Onboard, chat: Chat, home: Home, menu: Menu, product: Product, cart: Cart, status: Status, garden: Garden, places: Places };
 
-export function PhoneApp({ v, st, set }) {
-  const View = SCREEN_VIEWS[v.screen] || Onboard;
+// views — экраны, которые рабочее приложение заменяет или добавляет
+export function PhoneApp({ v, st, set, views }) {
+  const View = views?.[v.screen] || SCREEN_VIEWS[v.screen] || Onboard;
   return html`<div class="qara" lang=${st.lang} style=${`width:${v.W}px;height:${v.H}px;background:${v.th.paper}`}>
     <${View} key=${v.screen} v=${v} st=${st} set=${set} />
     ${v.navIos && html`<${NavIos} v=${v} />`}
     ${v.navAndroid && html`<${NavAndroid} v=${v} />`}
     ${v.navTg && html`<${NavTg} v=${v} />`}
-    ${v.tg && v.screen !== 'chat' && v.screen !== 'onboard' && html`<${TgTop} v=${v} />`}
+    ${v.tg && !v.live && v.screen !== 'chat' && v.screen !== 'onboard' && html`<${TgTop} v=${v} />`}
   </div>`;
 }

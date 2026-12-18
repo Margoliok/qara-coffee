@@ -1,6 +1,7 @@
 // Оболочка демо: панель управления для показа заказчику + телефон с прототипом.
 import { html, render, Component } from './vendor/preact-htm.js';
-import { compute, SEASONS, PLATFORMS, SCREENS, BRANCHES } from './qara.js';
+import { compute, SEASONS, PLATFORMS, SCREENS } from './qara.js';
+import { DEMO } from './demo-data.js';
 import { PhoneApp } from './views.js';
 
 const MOBILE_MAX = 560;
@@ -107,14 +108,14 @@ class App extends Component {
         <div class="screens">${screens.map((x) => html`<button type="button" key=${x} aria-current=${s.screen === x ? 'true' : 'false'} onClick=${() => { this.goScreen(x); if (isMobile()) this.setState({ sheet: false }); }}>${x === 'garden' ? LOYALTY_UI[s.season] : SCREEN_UI[x]}</button>`)}</div>
       </section>
       <section>
-        <h3><label for="stamps">Программа лояльности: ${s.stamps} из 6</label></h3>
-        <input id="stamps" type="range" min="0" max="6" step="1" value=${s.stamps} onInput=${(e) => this.setState({ stamps: Number(e.target.value) })} />
+        <h3><label for="stamps">Программа лояльности: ${Math.min(6, s.stamps)} из 6</label></h3>
+        <input id="stamps" type="range" min="0" max="6" step="1" value=${Math.min(6, s.stamps)} onInput=${(e) => this.setState({ stamps: Number(e.target.value) })} />
         <p class="hint">Каждый кофе добавляет один элемент. Шесть собраны — седьмой кофе в подарок, скидка появится в корзине.</p>
       </section>
       <section>
         <h3><label for="branch">Кофейня</label></h3>
         <select id="branch" value=${String(s.branch)} onChange=${(e) => this.setState({ branch: Number(e.target.value) })}>
-          ${BRANCHES.map((b, i) => html`<option key=${'b' + i} value=${String(i)}>${b[1]}${i === 1 ? ' (живёт кот)' : ''}</option>`)}
+          ${DEMO.branches.map((b, i) => html`<option key=${b.id} value=${String(i)}>${b.ru}${b.cat ? ' (живёт кот)' : ''}</option>`)}
         </select>
       </section>
       <div class="actions">

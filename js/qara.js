@@ -1,7 +1,7 @@
 // Qara Coffee — логика прототипа приложения (перенесена из макета в Design canvas).
 // compute(state, api) возвращает все значения, которые нужны экранам.
 
-export const B = (id) => 'assets/img/' + id + '.webp';
+import { DEMO } from './demo-data.js';
 
 export const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
 export const PLATFORMS = ['ios', 'android', 'telegram'];
@@ -9,92 +9,64 @@ export const SCREENS = ['onboard', 'chat', 'home', 'menu', 'product', 'cart', 's
 
 export const QR = 'M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1z';
 
-export const BRANCHES = [
-  ['Мақсұт Нәрікбаев көшесі, 22', 'Максута Нарикбаева, 22', 'Нәрікбаев, 22', 'Нарикбаева, 22', 'Астана', 'Астана'],
-  ['Керей, Жәнібек хандар, 44', 'Керей, Жанибек хандар, 44', 'Керей, Жәнібек, 44', 'Керей, Жанибек, 44', 'Астана', 'Астана'],
-  ['Ұлы Дала даңғылы, 58', 'проспект Улы Дала, 58', 'Ұлы Дала, 58', 'Улы Дала, 58', 'Астана', 'Астана'],
-  ['Әл-Фараби, 34', 'Аль-Фараби, 34', 'Әл-Фараби, 34', 'Аль-Фараби, 34', 'Nova City 8, жаңа кофехана', 'Nova City 8, новая кофейня']
-];
+// Сезонная новинка на главной: позиция меню, которую она рекламирует
+const PROMO = { spring: 'icematcha', summer: 'bumble', autumn: 'mochaccino', winter: 'flowerlatte' };
 
 /**
- * st  — состояние приложения (см. initialState в app.js)
- * set — частичное обновление состояния
- * api — { timers: [] } для таймеров статуса заказа
- * H   — фактическая высота экрана телефона (в css-пикселях макета)
+ * st   — состояние приложения (см. base в app.js и miniapp/main.js)
+ * set  — частичное обновление состояния
+ * api  — { timers: [] }; в рабочем приложении ещё placeOrder(order)
+ * H0   — фактическая высота экрана телефона (в css-пикселях макета)
+ * data — меню, кофейни и «как обычно». live: true включает режим рабочего приложения:
+ *        без нарисованной шапки Telegram, с оплатой при получении и статусом с сервера.
  */
-export function compute(st, set, api, H0) {
+export function compute(st, set, api, H0, data = DEMO) {
+  const live = !!data.live;
   const pf = st.platform, ios = pf === 'ios', an = pf === 'android', tg = pf === 'telegram';
   const lang = st.lang, L = (k, r) => (lang === 'kk' ? k : r);
   const screen = st.screen;
-  const stamps = Math.min(6, st.stamps);
+  const stamps = Math.max(0, Math.min(6, st.stamps));
   const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₸';
   const se = st.season, win = se === 'winter', aut = se === 'autumn', spr = se === 'spring', S = (a, b, c, d) => (win ? b : aut ? c ?? a : spr ? d ?? a : a);
   const LI = S('#D3DE9C', '#D5E6EA', '#EBDDA6', '#CDE7BD'), PK = S('#F2B1BC', '#BE2F26', '#E88B5A', '#F3B8C4'), YE = '#F5C433', RV = S('#A9C9DD', '#A9D0DC', '#C6CF97', '#A8DCDD'), DP = '#0C4A24', BL = S('#2548A8', '#1D6B57', '#8A2F27', '#17798C'), CO = S('#EE7F62', '#8FC3AB', '#DDA15E', '#F29A7C'), CR = S('#F5F7E6', '#F3F8F8', '#F7F4E0', '#F6FAF1'), INK = '#10301B', W = '#FFFDF3';
-  const DATA = [
-    ['latte', 'coffee', 'Latte', 'Латте', 'assets/img/2ca2d2bdf4e06b305fa566197eb1ca7e.webp', { 350: 950, 450: 1050 }, PK, { 350: 1600, 450: 1800 }],
-    ['cappuccino', 'coffee', 'Cappuccino', 'Капучино', 'assets/img/1c2d554cc8cf58d8c9160d6c9735443c.webp', { 350: 1000, 450: 1100 }, LI, { 350: 1600, 450: 1800 }],
-    ['americano', 'coffee', 'Americano', 'Американо', 'assets/img/456f8176fe210d9cfd0a923a7feec2e0.webp', { 350: 800, 450: 850 }, DP, { 350: 1100, 450: 1200 }],
-    ['raf', 'coffee', 'Raf', 'Раф', 'assets/img/2a90b9ef36ce5e4719705054b3b40634.webp', { 350: 1300 }, YE],
-    ['matcha', 'coffee', 'Матча', 'Матча', 'assets/img/7b9b3c43a99b8f0adec3ca2c2051dcf1.webp', { 250: 900, 350: 1200 }, RV],
-    ['cocoa', 'coffee', 'Ыстық шоколад', 'Горячий шоколад', 'assets/img/cb152a79ad19719506aaa3540de6d28d.webp', { 350: 1000 }, PK],
-    ['bumble', 'coffee', 'Бамбл', 'Бамбл', 'assets/img/cdf8372f94ac99d7bf1b6f7d7697422c.webp', { 450: 1100 }, LI],
-    ['icelatte', 'coffee', 'Ice Latte', 'Айс-латте', 'assets/img/58255ea22688aac3cbea39641a32f5ee.webp', { 450: 1100 }, DP],
-    ['icematcha', 'coffee', 'Ice Matcha', 'Айс-матча', 'assets/img/73f83c35a2a2227c89c86b1327920b45.webp', { 450: 1200 }, CO],
-    ['iceamericano', 'coffee', 'Ice Americano', 'Айс-американо', 'assets/img/b5dd51f64cdc860c5f29a196d8f89518.webp', { 450: 1000 }, RV],
-    ['teaberry', 'tea', 'Жидекті шәй', 'Ягодный чай', 'assets/img/45c267c7ace4ac6b6d5b3fff1ff320ba.webp', { 450: 990, s: 1600 }, LI],
-    ['teaginger', 'tea', 'Зімбірлі шәй', 'Имбирный чай', 'assets/img/6f1cce4fc22caf33c0e163fd7f87d056.webp', { 450: 990, s: 1600 }, PK],
-    ['teabuck', 'tea', 'Шырғанақ шәй', 'Облепиховый чай', 'assets/img/6f1cce4fc22caf33c0e163fd7f87d056.webp', { 450: 990, s: 1600 }, RV],
-    ['teamor', 'tea', 'Мароккандық шәй', 'Марокканский чай', 'assets/img/45c267c7ace4ac6b6d5b3fff1ff320ba.webp', { 450: 990, s: 1600 }, YE],
-    ['cr1', 'crois', 'Классикалық круассан', 'Классический круассан', 'assets/img/fbfcbdf229e15fdc652d16bf0bae7116.webp', 900, LI],
-    ['cr2', 'crois', 'Бадамды круассан', 'Миндальный круассан', 'assets/img/9a9352ce1cef2efd242bc7614f7673a3.webp', 1200, DP],
-    ['cr3', 'crois', 'Ванильді кремді круассан', 'Круассан с ванильным кремом', 'assets/img/97171160a9a2236e0a8944a2ff9ee3af.webp', 1200, PK],
-    ['cr4', 'crois', 'Шоколадты круассан', 'Шоколадный круассан', 'assets/img/2295a6f97331eec0082bbaabe21e08b6.webp', 1200, RV],
-    ['cr5', 'crois', 'Пістелі круассан', 'Фисташковый круассан', 'assets/img/47ed6015f8f593a4eac774e3a9a72dc8.webp', 1200, BL],
-    ['cr6', 'crois', 'Арқан балық қосылған круассан', 'Круассан с лососем', 'assets/img/4729b67c32820fe08abdd30ec4566c8b.webp', 1500, YE],
-    ['d1', 'dess', '«Балды» торты', 'Торт «Медовик»', 'assets/img/4b924c28ffdb8c392f40a3b318076373.webp', 900, RV],
-    ['d2', 'dess', '«Наполеон» торты', 'Торт «Наполеон»', 'assets/img/f3e38eb1a0e307b358b64455e79d5cc8.webp', 900, DP],
-    ['d3', 'dess', '«Орео» торты', 'Торт «Орео»', 'assets/img/524eb86535705a7027cf296184dbf36e.webp', 1300, PK],
-    ['d4', 'dess', 'Испан чизкейкі', 'Испанский чизкейк', 'assets/img/c1215a45c2141eb1694dbcdc4ac9abfc.webp', 1200, LI],
-    ['d5', 'dess', 'Пончик', 'Пончик', 'assets/img/b844946af7ce0045e1ae735fd30432f1.webp', 600, BL],
-    ['f1', 'food', 'Күркетауық етті панини', 'Панини с индейкой', 'assets/img/862638d2749b23c7c58b4a2a05ca0ae9.webp', 1500, YE],
-    ['f2', 'food', 'Шұжық етімен сэндвич', 'Сэндвич с колбасой', 'assets/img/862638d2749b23c7c58b4a2a05ca0ae9.webp', 1200, RV],
-    ['f3', 'food', 'Француз хот-догы', 'Французский хот-дог', 'assets/img/b9613bdd8b8b840fb74569658543ae8d.webp', 890, LI],
-    ['f4', 'food', 'Хот-дог', 'Хот-дог', 'assets/img/b9613bdd8b8b840fb74569658543ae8d.webp', 1200, PK],
-    ['s1', 'salad', 'Боул (ассортименте)', 'Боул (в ассортименте)', 'assets/img/26b8149b2e20d2616b8ddd40560a2b1b.webp', 1900, PK],
-    ['s2', 'salad', '«Цезарь» салаты', 'Салат «Цезарь»', 'assets/img/26b8149b2e20d2616b8ddd40560a2b1b.webp', 1700, YE],
-    ['s3', 'salad', 'Ірімшік құймақтары', 'Сырники', 'assets/img/626384b1a8b3270f2249dbc499c752b1.webp', 1100, RV]
-  ].map((a) => ({ id: a[0], cat: a[1], name: L(a[2], a[3]), img: a[4], p: a[5], bg: a[6], dec: a[7] }));
+  const TONE = { LI, PK, YE, RV, DP, BL, CO };
+  const DATA = data.items.map((d) => ({ ...d, name: L(d.kk, d.ru), bg: TONE[d.color] || LI, v: d.variants }));
   const by = (id) => DATA.find((d) => d.id === id) || DATA[0];
   const dark = (c) => c === DP || c === BL || (win && c === PK);
   const cat = st.cat;
   const go = (s) => () => set({ screen: s });
-  const catDefs = [['coffee', 'Кофе', 'Кофе', 'assets/img/1c2d554cc8cf58d8c9160d6c9735443c.webp', LI], ['crois', 'Круассандар', 'Круассаны', 'assets/img/2295a6f97331eec0082bbaabe21e08b6.webp', YE], ['tea', 'Шәй', 'Чай', 'assets/img/45c267c7ace4ac6b6d5b3fff1ff320ba.webp', RV], ['dess', 'Десерттер', 'Десерты', 'assets/img/524eb86535705a7027cf296184dbf36e.webp', DP], ['food', 'Тойымды тағамдар', 'Сытная еда', 'assets/img/862638d2749b23c7c58b4a2a05ca0ae9.webp', CO], ['salad', 'Салаттар, таңғы ас', 'Салаты, завтраки', 'assets/img/26b8149b2e20d2616b8ddd40560a2b1b.webp', LI]];
-  const cats = catDefs.map((c) => ({ id: c[0], name: L(c[1], c[2]), img: c[3], bg: c[4], fg: dark(c[4]) ? W : INK, on: c[0] === cat, line: c[0] === cat ? '#D93A2B' : 'transparent', tab: c[0] === cat ? INK : '#4A6350', open: () => set({ cat: c[0], screen: 'menu', menuScroll: 0 }) }));
-  const range = (p) => { if (typeof p === 'number') return money(p); const v = Object.values(p).sort((a, b) => a - b); return v.length > 1 ? money(v[0]).replace(/ ₸/, '') + ' – ' + money(v[v.length - 1]) : money(v[0]); };
-  const first = (d) => (typeof d.p === 'number' ? null : Object.keys(d.p).slice(-1)[0]);
-  const items = DATA.filter((d) => d.cat === cat).map((d) => ({ id: d.id, name: d.name, img: d.img, bg: d.bg, fg: dark(d.bg) ? W : INK, orn: dark(d.bg) ? S('#A9BE63', '#D5E6EA', '#EBDDA6', '#CDE7BD') : W, price: range(d.p), open: () => set({ item: d.id, size: first(d), decaf: false, qty: 1, screen: 'product' }) }));
-  const cur = by(st.item), size = st.size === undefined ? first(cur) : st.size, decaf = !!st.decaf, qty = st.qty ?? 1;
-  const table = decaf && cur.dec ? cur.dec : cur.p;
-  const unit = typeof cur.p === 'number' ? cur.p : (table[size] ?? table[first(cur)]);
+  const cats = data.categories.map((c) => { const bg = TONE[c.color] || LI, on = c.id === cat; return { id: c.id, name: L(c.kk, c.ru), img: c.img, bg, fg: dark(bg) ? W : INK, on, line: on ? '#D93A2B' : 'transparent', tab: on ? INK : '#4A6350', open: () => set({ cat: c.id, screen: 'menu' }) }; });
+  const variant = (d, sz) => d.v.find((x) => x.size === sz);
+  const priceOf = (l) => { const x = variant(by(l.id), l.size); return x ? (l.decaf && x.decaf != null ? x.decaf : x.price) : 0; };
+  const range = (v) => { const a = v.map((x) => x.price).sort((x, y) => x - y), lo = a[0], hi = a[a.length - 1]; return lo === hi ? money(lo) : money(lo).replace(/\s₸$/, '') + ' – ' + money(hi); };
+  const first = (d) => d.v[d.v.length - 1].size;
+  const items = DATA.filter((d) => d.cat === cat).map((d) => ({ id: d.id, name: d.name, img: d.img, bg: d.bg, fg: dark(d.bg) ? W : INK, orn: dark(d.bg) ? S('#A9BE63', '#D5E6EA', '#EBDDA6', '#CDE7BD') : W, price: d.stop ? L('Қазір жоқ', 'Нет в наличии') : range(d.v), stop: d.stop, open: () => set({ item: d.id, size: first(d), decaf: false, qty: 1, screen: 'product' }) }));
+  const cur = by(st.item), size = st.size === undefined || !variant(cur, st.size) ? first(cur) : st.size, canDecaf = cur.v.some((x) => x.decaf != null), decaf = canDecaf && !!st.decaf, qty = st.qty ?? 1;
+  const unit = priceOf({ id: cur.id, size, decaf });
   const szName = (k) => (k === 's' ? L('Шәйнек', 'Чайник') : k + ' мл');
-  const p = { name: cur.name, img: cur.img, bg: cur.bg, isCoffee: cur.cat === 'coffee', canDecaf: !!cur.dec, hasSizes: typeof cur.p !== 'number', sizes: typeof cur.p === 'number' ? [] : Object.keys(cur.p).map((k) => ({ k, label: szName(k), price: money(table[k]), on: k === size, bg: k === size ? DP : 'transparent', fg: k === size ? W : INK, pick: () => set({ size: k }) })) };
-  const demo = [{ id: 'latte', size: '450', decaf: false, n: 1, u: 1050 }, { id: 'cr3', size: null, decaf: false, n: 1, u: 1200 }];
-  const raw = st.cart;
+  const p = { name: cur.name, img: cur.img, bg: cur.bg, stop: cur.stop, isCoffee: cur.stamp, canDecaf, hasSizes: cur.v.some((x) => x.size !== ''), sizes: cur.v.map((x) => ({ k: x.size, label: szName(x.size), price: money(priceOf({ id: cur.id, size: x.size, decaf })), on: x.size === size, bg: x.size === size ? DP : 'transparent', fg: x.size === size ? W : INK, pick: () => set({ size: x.size }) })) };
+  const known = (l) => DATA.some((d) => d.id === l.id && variant(d, l.size));
+  const raw = st.cart.filter(known).map((l) => ({ ...l, u: priceOf(l) }));
   const put = (list, x) => { const i = list.findIndex((l) => l.id === x.id && l.size === x.size && l.decaf === x.decaf); return i < 0 ? [...list, x] : list.map((l, j) => (j === i ? { ...l, n: l.n + x.n } : l)); };
   const bump = (i, d) => () => set({ cart: raw.map((l, j) => (j === i ? { ...l, n: l.n + d } : l)).filter((l) => l.n > 0) });
-  const cart = raw.map((l, i) => { const d = by(l.id); return { key: l.id + '|' + l.size + '|' + l.decaf, name: d.name, img: d.img, bg: d.bg, opt: [l.size ? szName(l.size) : '', l.decaf ? 'декаф' : ''].filter(Boolean).join(', '), sum: money(l.u * l.n), n: l.n, inc: bump(i, 1), dec: bump(i, -1) }; });
+  const cart = raw.map((l, i) => { const d = by(l.id); return { key: l.id + '|' + l.size + '|' + l.decaf, name: d.name, img: d.img, bg: d.bg, stop: d.stop, opt: [l.size ? szName(l.size) : '', l.decaf ? 'декаф' : ''].filter(Boolean).join(', '), sum: money(l.u * l.n), n: l.n, inc: bump(i, 1), dec: bump(i, -1) }; });
   const count = raw.reduce((a, l) => a + l.n, 0), sub = raw.reduce((a, l) => a + l.n * l.u, 0);
-  const coffees = raw.filter((l) => by(l.id).cat === 'coffee'), cups = coffees.reduce((a, l) => a + l.n, 0);
-  const gift = stamps >= 6 && cups > 0, giftVal = gift ? Math.min(...coffees.map((l) => l.u)) : 0, total = sub - giftVal;
-  const BR = BRANCHES.map((b) => [L(b[0], b[1]), L(b[2], b[3]), L(b[4], b[5])]);
-  const bi = Number(st.branch), kitty = bi === 1, meow = !!st.meow, branch = { name: BR[bi][0], short: BR[bi][1] };
-  const places = BR.map((b, i) => ({ name: b[0], note: i === 1 ? L('Мұнда мысық тұрады', 'Здесь живёт наш кот') : b[2], kit: i === 1, h: i === 1 ? 84 : 57, on: i === bi, bg: [CR, LI, CR, LI][i], bbg: i === bi ? DP : 'transparent', bfg: i === bi ? W : INK, act: i === bi ? L('Осында', 'Здесь') : L('Таңдау', 'Выбрать'), pick: () => set({ branch: i }) }));
+  const coffees = raw.filter((l) => by(l.id).stamp), cups = coffees.reduce((a, l) => a + l.n, 0);
+  const giftReady = st.stamps >= 6 && cups > 0, gift = giftReady && st.useGift !== false, giftPrice = giftReady ? Math.min(...coffees.map((l) => l.u)) : 0, total = sub - (gift ? giftPrice : 0);
+  const usualRaw = (data.usual || []).filter(known), usualOk = usualRaw.length > 0 && usualRaw.length === (data.usual || []).length && usualRaw.every((l) => !by(l.id).stop);
+  const usual = usualOk ? { imgs: usualRaw.slice(0, 2).map((l) => by(l.id).img), what: live ? usualRaw.map((l) => by(l.id).name + (l.size ? ' ' + szName(l.size) : '') + (l.n > 1 ? ' × ' + l.n : '')).join(', ') : L('Latte 450 мл, ванильді круассан', 'Латте 450 мл, ванильный круассан'), sum: money(usualRaw.reduce((a, l) => a + priceOf(l) * l.n, 0)) } : null;
+  const BR = data.branches.map((b) => ({ ...b, name: L(b.kk, b.ru), short: L(b.shortKk, b.shortRu) }));
+  const bi = Math.max(0, Math.min(BR.length - 1, Number(st.branch) || 0)), kitty = !!BR[bi].cat, meow = !!st.meow, branch = { name: BR[bi].name, short: BR[bi].short };
+  // Почему кофейня сейчас не принимает заказы (приходит с сервера)
+  const closedText = (b) => ({ soon: L('Жақында қосылады', 'Скоро подключим'), closed: L('Қазір жабық', 'Сейчас закрыто') + (b.hours ? ', ' + b.hours : ''), paused: L('Тапсырыс қабылдау уақытша тоқтатылды', 'Приём заказов на паузе'), offline: L('Тапсырыс қабылдау уақытша тоқтатылды', 'Приём заказов на паузе') })[b.state];
+  const shop = { open: !live || BR[bi].state === 'open', text: live ? closedText(BR[bi]) : '' };
+  const places = BR.map((b, i) => { const on = i === bi, soon = live && b.state === 'soon'; return { name: b.name, note: live ? closedText(b) || L('Ашық, ', 'Открыто, ') + b.hours : b.cat ? L('Мұнда мысық тұрады', 'Здесь живёт наш кот') : L(b.noteKk, b.noteRu), kit: b.cat, h: b.cat ? 84 : 57, on, soon, bg: i % 2 ? LI : CR, bbg: on ? DP : 'transparent', bfg: on ? W : INK, act: on ? L('Осында', 'Здесь') : L('Таңдау', 'Выбрать'), pick: () => (api.pickBranch ? api.pickBranch(i) : set({ branch: i })) }; });
   const seg = (arr, key) => arr.map((x, i) => ({ label: x, on: (st[key] ?? 0) === i, bg: (st[key] ?? 0) === i ? DP : 'transparent', fg: (st[key] ?? 0) === i ? W : INK, ring: (st[key] ?? 0) === i ? '8px' : '2px', pick: () => set({ [key]: i }) }));
-  const step = st.step ?? 1;
+  const step = st.step ?? 1, bird = Math.max(0, step);
   const stepNames = [L('Қабылданды', 'Принят'), L('Дайындау', 'Готовим'), L('Дайын', 'Готов')];
   const FL = ['assets/img/1121ada8c7aa7ada6efed8b75471267e.webp', 'assets/img/47c49e002aae7395ac07f690aded7e86.webp', 'assets/img/6c199e0a363bfd532c07d53e62418542.webp', 'assets/img/2e09fde50888927a14ade9db1b8a1279.webp', 'assets/img/71386988d966589efabebf650ade77bd.webp', 'assets/img/47c49e002aae7395ac07f690aded7e86.webp'];
   const POS = [['4%', 196, 78], ['27%', 214, 74], ['50%', 204, 78], ['74%', 190, 78], ['10%', 52, 104], ['38%', 40, 104], ['67%', 46, 112]];
-  const tulips = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ img: i === 6 ? 'assets/img/2693e04d7dec6256ab77f330306f1f78.webp' : i < stamps ? FL[i] : 'assets/img/616abe612dc6ac45fe8e43c4de72adb9.webp', delay: i * 0.07 + 's', x: POS[i][0], y: POS[i][1] - (ios ? 40 : 0), w: POS[i][2] }));
+  const tulips = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ img: i === 6 ? 'assets/img/2693e04d7dec6256ab77f330306f1f78.webp' : i < stamps ? FL[i] : 'assets/img/616abe612dc6ac45fe8e43c4de72adb9.webp', delay: i * 0.07 + 's', x: POS[i][0], y: POS[i][1] - (ios || live ? 40 : 0), w: POS[i][2] }));
   const left = 6 - stamps;
   const DIP = [[34, 98], [92, 54], [148, 60], [208, 76], [226, 124], [318, 120], [338, 56]];
   const sky = (k, on, g) => DIP.map((q, i) => { const w = i === 6 ? g : on; return { img: i === 6 ? 'assets/img/0fa78e1289ebe03d0b5919ea5f52d9cc.webp' : i < stamps ? 'assets/img/a0eb05ee311148fc34767933a4ee09cc.webp' : 'assets/img/02981571ef8cdb4d3a1e7eed0d171845.webp', x: (q[0] / 3.9).toFixed(1) + '%', y: Math.round(q[1] * k), w, m: -w / 2, mt: -w / 2 }; });
@@ -110,17 +82,20 @@ export function compute(st, set, api, H0) {
   const tabs = ['home', 'menu', 'garden', 'places'].includes(screen), hasCart = count > 0;
   const pay = () => {
     if (!count) return set({ screen: 'menu' });
+    if (live) return api.placeOrder({ lines: raw.map((l) => ({ id: l.id, size: l.size, decaf: l.decaf, n: l.n })), total, useGift: gift });
     api.timers.forEach(clearTimeout);
-    const next = Math.min(6, gift ? cups - 1 : stamps + cups);
+    // Лишние кофе не сгорают, а переходят в следующий круг
+    const next = gift ? st.stamps - 6 + cups - 1 : st.stamps + cups;
     set({ screen: 'status', step: 0, orderNo: (st.orderNo || 213) + 1 });
     api.timers = [setTimeout(() => set({ step: 1 }), 1800), setTimeout(() => set({ step: 2, stamps: next, cart: [] }), 5200)];
   };
-  const top = tg ? 92 : an ? 40 : 54;
+  // В рабочем приложении шапку рисует сам Telegram: берём раскладку iPhone и сдвигаем её вверх
+  const inB = data.insetBottom || 0, top = live ? 14 + (data.insetTop || 0) : tg ? 92 : an ? 40 : 54, up = live ? top - 54 : 0, tgd = tg && !live;
   const W0 = an ? 412 : 390, K = W0 / 412;
   const H = H0 || (an ? 892 : 844);
-  const sceneH = win ? (tg ? 540 : an ? 512 : 506) : aut ? (tg ? 524 : an ? 500 : 490) : spr ? (tg ? 530 : an ? 504 : 494) : tg ? 468 : 446;
-  const statusBase = an ? 520 : 484, statusH = Math.max(330, Math.min(statusBase, H - 360)), homeY = 0;
-  const meadowY = ios && se === 'summer' ? -46 : 0, gardenH = an ? (se === 'summer' ? 560 : 530) : tg ? 566 : se === 'summer' ? 490 : 500;
+  const sceneH = up + (win ? (tgd ? 540 : an ? 512 : 506) : aut ? (tgd ? 524 : an ? 500 : 490) : spr ? (tgd ? 530 : an ? 504 : 494) : tgd ? 468 : 446);
+  const statusBase = an ? 520 : 484 + up, statusH = Math.max(live ? 290 : 330, Math.min(statusBase, H - 360)), homeY = 0;
+  const meadowY = (ios || live) && se === 'summer' ? -46 : 0, gardenH = up + (an ? (se === 'summer' ? 560 : 530) : tgd ? 566 : se === 'summer' ? 490 : 500);
   const put2 = (Hh, off, x, y, w) => ({ x: Math.round(x * K - w * .44), y: Math.round(Hh - off - (430 - y) * K - w * 1.347), w });
   const catHome = put2(sceneH, homeY, ...S([222, 322, 62], [172, 398, 62], [204, 386, 64], [170, 302, 50])), catStatus = put2(statusH, 0, 330, 376, 64), catGarden = put2(gardenH, meadowY, ...S([226, 318, 62], [246, 404, 62], [104, 408, 64], [104, 408, 64]));
   // Осень: яблоки, весна: цветы урюка. [подарок, собрано, ещё нет]
@@ -134,7 +109,7 @@ export function compute(st, set, api, H0) {
   const t = {
     onSub: S(L('Алдын ала тапсырыс беріп, кезексіз алып кетіңіз', 'Закажите заранее и заберите без очереди'), L('Алдын ала тапсырыс беріп, ыстық кофені бірден алыңыз', 'Закажите заранее и сразу заберите горячий кофе')),
     phone: L('Телефон нөміріңіз', 'Номер телефона'), code: L('Код алу', 'Получить код'), later: L('Кейін кіремін', 'Войду позже'), other: L('Русский', 'Қазақша'), otherShort: L('Рус', 'Қаз'),
-    garden: S(L('Гүлзар', 'Цветник'), L('Аспан', 'Небо'), L('Бақ', 'Сад'), L('Өрік', 'Урюк')), usual: L('Әдеттегідей', 'Как обычно'), usualWhat: L('Latte 450 мл, ванильді круассан', 'Латте 450 мл, ванильный круассан'), petCat: L('Мысықты сипау', 'Погладить кота'),
+    garden: S(L('Гүлзар', 'Цветник'), L('Аспан', 'Небо'), L('Бақ', 'Сад'), L('Өрік', 'Урюк')), usual: L('Әдеттегідей', 'Как обычно'), petCat: L('Мысықты сипау', 'Погладить кота'),
     winter: S(L('Жазғы таңдау', 'Летний выбор'), L('Қысқы жаңалық', 'Зимняя новинка'), L('Күзгі жаңалық', 'Осенняя новинка'), L('Көктемгі таңдау', 'Весенний выбор')),
     flower: S(L('Бамбл', 'Бамбл'), L('Гүлді латте', 'Цветочный латте'), L('Моккачино', 'Моккачино'), L('Ice Matcha', 'Айс-матча')),
     flowerSub: S(L('Апельсин шырыны мен эспрессо, 1 100 ₸', 'Апельсиновый сок и эспрессо, 1 100 ₸'), L('Лаванда мен раушан жапырақтары қосылған', 'С лавандой и лепестками розы'), L('Шоколад қосылған жұмсақ кофе', 'Мягкий кофе с шоколадом'), L('Мұзды матча, 450 мл, 1 200 ₸', 'Матча со льдом, 450 мл, 1 200 ₸')),
@@ -144,6 +119,7 @@ export function compute(st, set, api, H0) {
     seeGarden: S(L('Гүлзарды көру', 'Посмотреть цветник'), L('Аспанды көру', 'Посмотреть небо'), L('Бақты көру', 'Посмотреть сад'), L('Өрікті көру', 'Посмотреть урюк')),
     seven: S(L('Жеті қызғалдақ', 'Семь тюльпанов'), L('Жетіқарақшы', 'Семь звёзд'), L('Жеті алма', 'Семь яблок'), L('Өрік гүлдеді', 'Урюк зацвёл')),
     rule: S(L('Әр кофеге бір қызғалдақ өседі. Алтауын жинасаңыз, жетінші кофе тегін.', 'За каждый кофе вырастает тюльпан. Соберите шесть, и седьмой кофе бесплатно.'), L('Әр кофе бір жұлдыз жағады. Алтауын жақсаңыз, жетінші кофе тегін.', 'Каждый кофе зажигает звезду. Зажгите шесть, и седьмой кофе бесплатно.'), L('Әр кофеден бір алма піседі. Алтауы піссе, жетінші кофе тегін.', 'С каждым кофе созревает яблоко. Созреют шесть, и седьмой кофе бесплатно.'), L('Әр кофе өріктің бір бүршігін ашады. Алты гүл ашылса, жетінші кофе тегін.', 'Каждый кофе раскрывает бутон урюка. Раскроются шесть, и седьмой кофе бесплатно.')),
+    noStock: L('Қазір жоқ', 'Нет в наличии'), myOrders: L('Тапсырыстарым', 'Мои заказы'), useGift: L('Сыйлықты пайдалану', 'Использовать подарок'), pickCode: L('Баристаға осы нөмірді айтыңыз', 'Назовите этот номер баристе'), payOnPickup: L('Кассада алған кезде төлейсіз', 'При получении на кассе'),
     atDesk: L('Кассада төлегенде осы кодты көрсетіңіз', 'Покажите этот код, когда платите на кассе'), places: L('Кофеханалар', 'Кофейни'), cart: L('Себет', 'Корзина'),
     // Telegram-бот
     bot: L('бот', 'бот'),
@@ -163,26 +139,29 @@ export function compute(st, set, api, H0) {
     patD: win ? fl(20, 22, 14) + fl(59, 64, 14) : aut ? at(leafD, 20, 24, .5, -.3) + at(leafD, 59, 66, .5, .5) : spr ? bloomAt(20, 22, .85) + bloomAt(59, 64, .85) : 'M20 34c-5-8-6-18-1-27 5 9 6 19 1 27ZM19 34c-7-4-12-12-12-22 7 6 11 14 12 22ZM21 34c7-4 12-12 12-22-7 6-11 14-12 22ZM59 76c-5-8-6-18-1-27 5 9 6 19 1 27ZM58 76c-7-4-12-12-12-22 7 6 11 14 12 22ZM60 76c7-4 12-12 12-22-7 6-11 14-12 22Z',
     patFill: win ? 'none' : '#FFFDF3', patStroke: win ? '#FFFFFF' : 'none',
     W: W0, H, r: ios ? 18 : an ? 28 : 10, rs: ios ? 14 : an ? 22 : 8,
-    top, topOn: 74, h1Top: top + 56, sceneH, statusH, meadowY, gardenH, placesH: tg ? 264 : 232,
-    birdTop: Math.min(win ? (tg ? 238 : an ? 232 : 206) : aut || spr ? (tg ? 232 : an ? 226 : 196) : tg ? 236 : an ? 236 : 208, statusH - 150),
-    birdX: win ? [232, 196, 160][step] : aut ? [200, 172, 146][step] : spr ? [214, 180, 150][step] : an ? [262, 218, 182][step] : [244, 204, 168][step],
-    pad: ios ? 108 : an ? (hasCart ? 180 : 112) : (hasCart ? 152 : 98), ctaPad: ios ? 32 : 26, cartML: tg ? 0 : -12, bigW: an ? 400 : 350,
+    top, topOn: 74, h1Top: top + 56, sceneH, statusH, meadowY, gardenH, placesH: up + (tgd ? 264 : 232),
+    birdTop: Math.min(up + (win ? (tgd ? 238 : an ? 232 : 206) : aut || spr ? (tgd ? 232 : an ? 226 : 196) : tgd ? 236 : an ? 236 : 208), statusH - 150),
+    birdX: win ? [232, 196, 160][bird] : aut ? [200, 172, 146][bird] : spr ? [214, 180, 150][bird] : an ? [262, 218, 182][bird] : [244, 204, 168][bird],
+    pad: live ? (hasCart ? 138 : 84) + inB : ios ? 108 : an ? (hasCart ? 180 : 112) : (hasCart ? 152 : 98), ctaPad: live ? 14 + inB : ios ? 32 : 26, navPad: live ? 6 + inB : 26, cartML: tg ? 0 : -12, bigW: an ? 400 : 350,
     ios, an, tg, notTg: !tg, navIos: ios && tabs, navAndroid: an && tabs, navTg: tg && tabs, tabs, screen,
     go: { onboard: go('onboard'), chat: go('chat'), home: go('home'), menu: go('menu'), garden: go('garden'), places: go('places'), cart: go('cart'), status: go('status') },
-    swap: () => set({ lang: lang === 'kk' ? 'ru' : 'kk' }), toCoffee: () => set({ cat: 'coffee', screen: 'menu' }),
+    swap: () => (api.setLang ? api.setLang(lang === 'kk' ? 'ru' : 'kk') : set({ lang: lang === 'kk' ? 'ru' : 'kk' })),
     headline: left > 0 ? L('Тағы ' + left + ' кофе, жетіншісі сыйлық', 'Ещё ' + left + ' кофе, седьмой в подарок') : L('Келесі кофе сізге сыйлық', 'Следующий кофе в подарок'),
     leftLine: left > 0 ? S(L('Сыйлыққа дейін ' + left + ' қызғалдақ қалды', 'До подарка ещё тюльпанов: ' + left), L('Сыйлыққа дейін ' + left + ' жұлдыз қалды', 'До подарка ещё звёзд: ' + left), L('Сыйлыққа дейін ' + left + ' алма қалды', 'До подарка ещё яблок: ' + left), L('Сыйлыққа дейін ' + left + ' гүл қалды', 'До подарка ещё цветков: ' + left)) : S(L('Гүлзар толды, кофе бізден', 'Цветник полон, кофе за наш счёт'), L('Алты жұлдыз жанды, кофе бізден', 'Шесть звёзд горят, кофе за наш счёт'), L('Алты алма пісті, кофе бізден', 'Шесть яблок созрели, кофе за наш счёт'), L('Алты гүл ашылды, кофе бізден', 'Шесть цветков раскрылись, кофе за наш счёт')),
+    live, usual, shop, giftReady, useGift: gift, flipGift: () => set({ useGift: !gift }), stopped: cart.some((l) => l.stop),
+    promo: !live || DATA.some((d) => d.id === PROMO[se] && !d.stop), openPromo: () => { const d = DATA.find((x) => x.id === PROMO[se]); return live ? set({ item: d.id, size: first(d), decaf: false, qty: 1, screen: 'product' }) : set({ cat: 'coffee', screen: 'menu' }); },
+    promoSub: live && DATA.some((d) => d.id === PROMO[se]) ? range(by(PROMO[se]).v) : t.flowerSub,
     tulips, cats, items, p, cart, branch, places, nav, count, hasCart, gift, qty, decaf, horn: 'M0 0V-26C0-50-36-54-38-28C-39-10-17-9-17-23M0-26C0-50 36-54 38-28C39-10 17-9 17-23',
     patId: 'tp' + pf + se, emptyCart: !count,
     sw: { bg: decaf ? '#1F7A3C' : '#8A9A78', x: decaf ? 26 : 4 }, flipDecaf: () => set({ decaf: !decaf }),
     inc: () => set({ qty: qty + 1 }), dec: () => set({ qty: Math.max(1, qty - 1) }),
     add: () => set({ cart: put(raw, { id: cur.id, size, decaf, n: qty, u: unit }), screen: 'menu', qty: 1 }), addLabel: L('Қосу', 'Добавить') + ' · ' + money(unit * qty),
-    addUsual: () => set({ cart: demo.reduce(put, raw) }),
+    addUsual: () => set({ cart: usualRaw.reduce(put, raw) }),
     times: seg([L('Қазір', 'Сейчас'), L('15 мин кейін', 'Через 15 мин'), L('30 мин кейін', 'Через 30 мин')], 'when'),
     pays: seg(ios ? ['Kaspi', 'Apple Pay'] : an ? ['Kaspi', 'Google Pay'] : ['Kaspi', L('Банк картасы', 'Банковская карта')], 'payBy'),
-    giftSum: money(giftVal), payLabel: L('Төлеу', 'Оплатить') + ' · ' + money(total), pay, cartSum: money(sub), tgCart: L('Себетті көру', 'Открыть корзину') + ' · ' + money(sub),
+    giftSum: money(giftPrice), payLabel: (live ? L('Тапсырыс беру', 'Заказать') : L('Төлеу', 'Оплатить')) + ' · ' + money(total), pay, cartSum: money(sub), tgCart: L('Себетті көру', 'Открыть корзину') + ' · ' + money(sub),
     orderNo: st.orderNo || 214,
-    stepTitle: [L('Тапсырыс қабылданды', 'Заказ принят'), L('Кофеңіз дайындалып жатыр', 'Готовим ваш кофе'), kitty ? L('Дайын, мысық сізді күтіп отыр', 'Готово, кот уже ждёт вас') : L('Дайын, келіп алыңыз', 'Готово, забирайте')][step],
+    stepTitle: st.statusTitle || [L('Тапсырыс қабылданды', 'Заказ принят'), L('Кофеңіз дайындалып жатыр', 'Готовим ваш кофе'), kitty ? L('Дайын, мысық сізді күтіп отыр', 'Готово, кот уже ждёт вас') : L('Дайын, келіп алыңыз', 'Готово, забирайте')][step],
     steps: stepNames.map((s, i) => ({ label: s, bar: i <= step ? S('#F5C433', '#BE2F26', '#F5C433', '#17798C') : S('#3C7A50', '#BFD5DB', '#3C7A50', '#C9DFBE'), fg: i <= step ? S(W, INK, W, INK) : S('#C4D6B4', '#4A6350', '#C4D6B4', '#4A6350') })),
     tgBack: tabs ? go('chat') : go(screen === 'status' ? 'home' : 'menu'), tgLabel: tabs ? L('Жабу', 'Закрыть') : L('Артқа', 'Назад'), tgIcon: tabs ? 'M1.5 1.5l9 9M10.5 1.5l-9 9' : 'M8 1.5 3 6l5 4.5',
     backIcon: an ? 'M19 11H4M10 4.5 3.5 11l6.5 6.5' : 'M13.5 4 6.5 11l7 7',
