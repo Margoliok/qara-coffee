@@ -1,0 +1,15 @@
+html, body { overflow: hidden; background: #F5F7E6; }
+.live { position: fixed; inset: 0; overflow: hidden; }
+.live-scale { position: absolute; top: 0; transform-origin: 0 0; }
+.boot {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center; font-size: 17px; line-height: 1.4;
+}
+.boot h1 { margin: 0; font: 800 40px/.95 Piazzolla, Georgia, serif; letter-spacing: -.02em; color: #0C3A1D; }
+.boot img { width: 110px; }
+.boot.wait img { animation: qaraFloat 1.8s ease-in-out infinite; }
+.boot button { min-height: 52px; padding: 0 26px; border: 0; border-radius: 10px; background: #0C4A24; color: #FFFDF3; font-weight: 600; cursor: pointer; }
+.netbar {
+  position: fixed; left: 10px; right: 10px; z-index: 5; padding: 10px 14px; border-radius: 10px;
+  background: #7A1F16; color: #FFFDF3; font-size: 15px; font-weight: 600; text-align: center;
+}

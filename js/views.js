@@ -192,7 +192,7 @@ function Status({ v }) {
         ${v.summer && html`<svg aria-hidden="true" width="4" height="26" style="position:absolute;left:6px;top:50px"><path d="M2 0v26" stroke="#17251A" stroke-width="2" /></svg><img src="assets/img/76d1781654e917d5980c4cb2c71cce5b.webp" alt="" style="position:absolute;left:-32px;top:62px;width:80px" />`}
       </div>
     </div>
-    <div style="flex:1;min-height:0;padding:14px 20px 0;display:flex;flex-direction:column;gap:16px;overflow-y:auto">
+    <div class="scroll" style="flex:1;min-height:0;padding:14px 20px 0;display:flex;flex-direction:column;gap:16px;overflow-y:auto">
       ${!v.hideSteps && html`<div style="display:flex;gap:8px">${v.steps.map((s, i) => html`<div key=${'st' + i} style=${`flex:1;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:${s.fg}`}><span style=${`height:8px;border-radius:4px;background:${s.bar};transition:background .4s`}></span>${s.label}</div>`)}</div>`}
       ${v.live ? v.statusCard : html`<div style=${`display:flex;gap:16px;align-items:center;background:${v.th.card};color:#10301B;border-radius:${v.rs}px;padding:14px`}><${Qr} v=${v} size="116" label=${'QR ' + v.orderNo} /><div style="display:flex;flex-direction:column;gap:6px"><div style="font-weight:600;line-height:1.25">${v.t.showCode}</div><div style="font-size:15px;line-height:1.3">${v.branch.name}</div></div></div>`}
     </div>

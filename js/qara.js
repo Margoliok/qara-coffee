@@ -94,7 +94,7 @@ export function compute(st, set, api, H0, data = DEMO) {
   const W0 = an ? 412 : 390, K = W0 / 412;
   const H = H0 || (an ? 892 : 844);
   const sceneH = up + (win ? (tgd ? 540 : an ? 512 : 506) : aut ? (tgd ? 524 : an ? 500 : 490) : spr ? (tgd ? 530 : an ? 504 : 494) : tgd ? 468 : 446);
-  const statusBase = an ? 520 : 484 + up, statusH = Math.max(live ? 290 : 330, Math.min(statusBase, H - 360)), homeY = 0;
+  const statusBase = an ? 520 : 484 + up, statusH = Math.max(live ? Math.max(290, top + 240) : 330, Math.min(statusBase, H - (live ? 410 : 360))), homeY = 0;
   const meadowY = (ios || live) && se === 'summer' ? -46 : 0, gardenH = up + (an ? (se === 'summer' ? 560 : 530) : tgd ? 566 : se === 'summer' ? 490 : 500);
   const put2 = (Hh, off, x, y, w) => ({ x: Math.round(x * K - w * .44), y: Math.round(Hh - off - (430 - y) * K - w * 1.347), w });
   const catHome = put2(sceneH, homeY, ...S([222, 322, 62], [172, 398, 62], [204, 386, 64], [170, 302, 50])), catStatus = put2(statusH, 0, 330, 376, 64), catGarden = put2(gardenH, meadowY, ...S([226, 318, 62], [246, 404, 62], [104, 408, 64], [104, 408, 64]));
