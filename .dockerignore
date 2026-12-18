@@ -1,0 +1,7 @@
+.git
+.playwright-mcp
+**/node_modules
+**/.env
+**/*.log
+backups
+docs

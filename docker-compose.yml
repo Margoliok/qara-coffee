@@ -1,0 +1,42 @@
+# Рабочий сервер: база, приложение, HTTPS и ежедневные резервные копии.
+#   docker compose up -d --build
+#   docker compose exec app node src/cli.ts manager "Имя" 1234
+#   docker compose exec app node src/cli.ts device b1
+name: qara
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: qara, POSTGRES_PASSWORD: "${DB_PASSWORD:?}", POSTGRES_DB: qara }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U qara"], interval: 5s, retries: 20 }
+    logging: &logs { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: "postgres://qara:${DB_PASSWORD}@db:5432/qara"
+      BOT_TOKEN: "${BOT_TOKEN:?}"
+      APP_URL: "https://${DOMAIN:?}/app"
+      ALERT_CHAT_ID: "${ALERT_CHAT_ID:-}"
+      PRIVACY_URL: "${PRIVACY_URL:-}"
+      TRUST_PROXY: "1"
+    logging: *logs
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment: { DOMAIN: "${DOMAIN}" }
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    logging: *logs
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment: { PGHOST: db, PGUSER: qara, PGPASSWORD: "${DB_PASSWORD}", PGDATABASE: qara }
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    volumes: ["./deploy/backup.sh:/backup.sh:ro", "./backups:/backups"]
+    logging: *logs
+volumes: { db: {}, caddy: {} }
