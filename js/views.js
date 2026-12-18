@@ -67,7 +67,6 @@ function Home({ v }) {
         <button type="button" onClick=${v.swap} aria-label="Тіл / Язык" style=${`min-width:44px;height:44px;border:0;background:none;font:700 15px ${F};color:${v.th.onInk};cursor:pointer`}>${v.t.otherShort}</button>
       </div>
       <h1 style=${`position:absolute;left:20px;top:${v.h1Top}px;width:320px;margin:0;font-family:${SERIF};font-weight:800;font-size:37px;line-height:.98;letter-spacing:-.015em;color:${v.th.on};text-wrap:balance`}>${v.headline}</h1>
-      ${v.kitty && html`<${Cat} v=${v} pos=${v.catHome} />`}
       ${v.summer && html`<button type="button" onClick=${v.go.garden} aria-label=${v.t.garden} style="position:absolute;left:10px;right:10px;bottom:12px;border:0;background:none;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;cursor:pointer">
         ${v.tulips.map((f, i) => html`<img key=${'t' + i} src=${f.img} alt="" class="grow" style=${`width:100%;display:block;transform-origin:50% 93%;animation-delay:${f.delay}`} />`)}
       </button>`}
@@ -76,6 +75,7 @@ function Home({ v }) {
         <svg aria-hidden="true" viewBox="0 0 390 150" preserveAspectRatio="none" width="100%" height="100%" style="position:absolute;inset:0" fill="none" stroke-linecap="round"><path d=${v.skyLine} stroke="#7FB3A0" stroke-width="2" stroke-dasharray="1 7" /><path d=${v.skyLit} stroke="#F5C433" stroke-width="2.4" /></svg>
         ${v.stars.map((f, i) => html`<img key=${'s' + i} src=${f.img} alt="" style=${`position:absolute;left:${f.x};top:${f.y}px;width:${f.w}px;margin:${f.mt}px 0 0 ${f.m}px`} />`)}
       </button>`}
+      ${v.kitty && html`<${Cat} v=${v} pos=${v.catHome} />`}
     </div>
     <div style=${`background:${v.th.strip};padding:14px 14px 14px 10px;display:flex;align-items:center;gap:6px`}>
       <div style="position:relative;width:132px;height:92px;flex:none"><img src="assets/img/97171160a9a2236e0a8944a2ff9ee3af.webp" alt="" style="position:absolute;left:46px;top:-6px;width:92px" /><img src="assets/img/2ca2d2bdf4e06b305fa566197eb1ca7e.webp" alt="" style="position:absolute;left:-4px;top:4px;width:92px" /></div>

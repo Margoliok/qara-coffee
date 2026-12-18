@@ -12,7 +12,7 @@ const SEASON_UI = {
   winter: { ru: 'Зима', kk: 'Қыс', dot: '#A9D0DC' }
 };
 const PLATFORM_UI = { ios: 'iPhone', android: 'Android', telegram: 'Telegram' };
-const LOYALTY_UI = { spring: 'Дастархан', summer: 'Цветник', autumn: 'Сад', winter: 'Небо' };
+const LOYALTY_UI = { spring: 'Урюк', summer: 'Цветник', autumn: 'Сад', winter: 'Небо' };
 const SCREEN_UI = { onboard: 'Вход', chat: 'Чат-бот', home: 'Главная', menu: 'Меню', product: 'Товар', cart: 'Корзина', status: 'Статус заказа', garden: 'Лояльность', places: 'Кофейни' };
 
 function readUrl() {
