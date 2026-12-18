@@ -90,3 +90,15 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--green); ma
   .col { border: 0; min-height: auto; }
   .col .list { overflow: visible; }
 }
+
+/* Добавки и новости */
+.lines .extra { font-weight: 600; color: #7A1F16; }
+textarea { font: inherit; color: inherit; width: 100%; padding: 10px 12px; border: 1.5px solid var(--green); border-radius: 10px; background: #fff; resize: vertical; }
+.fits { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 4px; }
+.fits legend { padding: 0; font-size: 14px; font-weight: 600; }
+.fits summary { min-height: 44px; display: list-item; align-content: center; font-weight: 600; cursor: pointer; }
+.fits .check { display: flex; }
+.pics { flex: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; max-height: 220px; overflow-y: auto; padding: 3px; }
+.pics button { height: 64px; padding: 4px; border: 2px solid transparent; border-radius: 10px; background: #F5F7E6; }
+.pics button[aria-checked=true] { border-color: var(--green); background: var(--yellow); }
+.pics img { width: 100%; height: 100%; object-fit: contain; display: block; }

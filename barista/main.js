@@ -2,6 +2,7 @@
 import { html, render, Component } from '../js/vendor/preact-htm.js';
 import { call, clock, Dialog, errText, money, sizeName, sound } from './common.js';
 import { MenuPage, SettingsPage } from './manager.js';
+import { NewsPage } from './news.js';
 
 const COLUMNS = [['Новые', ['new']], ['Готовим', ['accepted', 'in_progress']], ['Готовы', ['ready']]];
 const REASONS = [['stock', 'Закончились продукты'], ['busy', 'Слишком много заказов'], ['closing', 'Закрываемся'], ['equipment', 'Не работает оборудование']];
@@ -39,7 +40,7 @@ class Gate extends Component {
   }
 }
 
-const Lines = ({ o }) => html`<ul class="lines">${o.lines.map((l) => html`<li><b>${l.n} ×</b><div>${l.ru} <span>${[sizeName(l.size), l.decaf ? 'ДЕКАФ' : ''].filter(Boolean).join(', ')}</span></div></li>`)}</ul>`;
+const Lines = ({ o }) => html`<ul class="lines">${o.lines.map((l) => html`<li><b>${l.n} ×</b><div>${l.ru} <span>${[sizeName(l.size), l.decaf ? 'ДЕКАФ' : ''].filter(Boolean).join(', ')}</span>${l.addons.map((a) => html`<div class="extra" key=${a.id}>+ ${a.ru}</div>`)}</div></li>`)}</ul>`;
 
 // ───── Карточка заказа ─────
 function Card({ o, now, busy, act, ask }) {
@@ -49,6 +50,7 @@ function Card({ o, now, busy, act, ask }) {
   return html`<article class=${'card ' + o.status} aria-label=${'Заказ ' + o.number}>
     <div class="head"><span class="num">${o.number}</span><span class=${'when' + (late ? ' late' : '')}>${o.readyAt ? html`к ${clock(o.readyAt)}<br />начать в ${clock(start)}` : html`как можно скорее<br />${age < 1 ? 'только что' : age + ' мин назад'}`}</span></div>
     <${Lines} o=${o} />
+    ${o.promo > 0 && html`<div class="gift">Вечерняя скидка: сделать скидку ${money(o.promo)} в Paloma</div>`}
     ${o.gift > 0 && html`<div class="gift">Подарок: сделать скидку ${money(o.gift)} в Paloma</div>`}
     ${o.noBot && html`<div class="warn">Гость не получает сообщения. Позовите по номеру.</div>`}
     <div class="sum"><span class="muted">${o.guest || 'Гость'}${o.phone ? ', ••' + o.phone.slice(-4) : ''}</span><strong>${money(o.total)}</strong></div>
@@ -144,6 +146,7 @@ class Panel extends Component {
     const close = () => this.setState({ dialog: null }), busy = this.state.busy;
     if (kind === 'give') {
       return html`<${Dialog} label=${'Выдать заказ ' + o.number} onClose=${close}><h2>Заказ ${o.number}: пробейте в Paloma</h2><${Lines} o=${o} />
+        ${o.promo > 0 && html`<div class="gift">Вечерняя скидка: ${money(o.promo)}</div>`}
         ${o.gift > 0 && html`<div class="gift">Скидка за подарок: ${money(o.gift)}</div>`}
         <div class="big">${money(o.total)}</div>
         <div class="acts"><button class="btn main wide" disabled=${busy} onClick=${() => this.act(o, 'picked_up')}>Оплачен, выдать</button><button class="btn" onClick=${close}>Назад</button></div></${Dialog}>`;
@@ -166,7 +169,7 @@ class Panel extends Component {
     if (s.session === undefined) return html`<div class="gate"><div>${s.lost ? 'Нет связи с сервером, пробуем снова…' : 'Загрузка…'}</div></div>`;
     if (!s.session?.staff) return html`<${Gate} session=${s.session} onDone=${() => this.load()} />`;
     const b = s.board, manager = s.session.staff.role === 'manager', paused = b?.state === 'paused';
-    const tabs = [['board', 'Заказы'], ['stop', 'Стоп-лист'], ['closed', 'Завершённые'], ...(manager ? [['menu', 'Меню и цены'], ['settings', 'Настройки']] : [])];
+    const tabs = [['board', 'Заказы'], ['stop', 'Стоп-лист'], ['closed', 'Завершённые'], ...(manager ? [['menu', 'Меню и цены'], ['news', 'Новости'], ['settings', 'Настройки']] : [])];
     const q = s.q.replace(/\D/g, ''), match = (o) => !q || String(o.number).includes(q) || (q.length >= 3 && (o.phone || '').endsWith(q));
     const now = new Date(Date.now() - (this.skew || 0));
     const search = html`<input type="search" inputmode="numeric" placeholder="№ или цифры телефона" aria-label="Поиск по номеру заказа или последним цифрам телефона" value=${s.q} onInput=${(e) => this.setState({ q: e.target.value })} style="width:270px;color:#10301B" />`;
@@ -189,8 +192,9 @@ class Panel extends Component {
       ${s.tab === 'board' && html`<main class="board">${COLUMNS.map(([title, st]) => { const list = (b?.orders || []).filter((o) => st.includes(o.status) && match(o)); return html`<section class="col" key=${title}><h2><span>${title}</span><span>${list.length || ''}</span></h2><div class="list">${list.map((o) => html`<${Card} key=${o.id} o=${o} now=${now} busy=${s.busy} act=${(x, to) => this.act(x, to)} ask=${(kind, x) => this.setState({ dialog: { kind, o: x } })} />`)}</div></section>`; })}</main>`}
       ${s.tab === 'stop' && html`<${StopPage} />`}
       ${s.tab === 'closed' && html`<main class="page"><h1 style="margin-bottom:12px">Завершённые сегодня</h1>${s.closed?.length === 0 && html`<p>Пока ничего нет.</p>`}
-        <table class="table"><tbody>${(s.closed || []).filter(match).map((o) => html`<tr key=${o.id}><td><strong>${o.number}</strong></td><td>${clock(o.updatedAt)}</td><td>${DONE[o.status]}</td><td>${o.lines.map((l) => `${l.n} × ${l.ru}`).join(', ')}</td><td>${o.phone ? '••' + o.phone.slice(-4) : ''}</td><td style="white-space:nowrap">${money(o.total)}</td></tr>`)}</tbody></table></main>`}
+        <table class="table"><tbody>${(s.closed || []).filter(match).map((o) => html`<tr key=${o.id}><td><strong>${o.number}</strong></td><td>${clock(o.updatedAt)}</td><td>${DONE[o.status]}</td><td>${o.lines.map((l) => `${l.n} × ${[l.ru, ...l.addons.map((a) => a.ru.toLowerCase())].join(' + ')}`).join(', ')}</td><td>${o.phone ? '••' + o.phone.slice(-4) : ''}</td><td style="white-space:nowrap">${money(o.total)}</td></tr>`)}</tbody></table></main>`}
       ${s.tab === 'menu' && html`<${MenuPage} />`}
+      ${s.tab === 'news' && html`<${NewsPage} />`}
       ${s.tab === 'settings' && html`<${SettingsPage} />`}
       ${s.dialog && this.Window(s.dialog)}
     </div>`;
@@ -202,11 +206,13 @@ class StopPage extends Component {
   constructor() { super(); this.state = { menu: null, error: '' }; }
   componentDidMount() { this.load(); }
   async load() { try { this.setState({ menu: await call('GET', '/menu'), error: '' }); } catch (e) { this.setState({ error: errText(e) }); } }
-  async flip(i) { try { await call('POST', '/stop', { item: i.id, on: !i.stop }); await this.load(); } catch (e) { this.setState({ error: errText(e) }); } }
+  async flip(i, addon) { try { await (addon ? call('POST', '/addon-stop', { addon: i.id, on: !i.stop }) : call('POST', '/stop', { item: i.id, on: !i.stop })); await this.load(); } catch (e) { this.setState({ error: errText(e) }); } }
   render(_, { menu, error }) {
+    const group = (title, list, addon) => list.length > 0 && html`<h3>${title}</h3><div class="rows">${list.map((i) => html`<div key=${i.id} class=${'row' + (i.stop ? ' off' : '')}><span class="name">${i.ru}</span><button class=${'btn small' + (i.stop ? ' main' : '')} onClick=${() => this.flip(i, addon)}>${i.stop ? 'Вернуть' : 'Закончилось'}</button></div>`)}</div>`;
     return html`<main class="page"><h1>Стоп-лист</h1><p class="muted">Отметьте, что закончилось. Гости сразу перестанут это заказывать. Отметка держится, пока её не снимут.</p>
       ${error && html`<div class="error" role="alert">${error}</div>`}
-      ${menu?.categories.map((c) => { const list = menu.items.filter((i) => i.cat === c.id && i.active); return list.length > 0 && html`<h3>${c.ru}</h3><div class="rows">${list.map((i) => html`<div key=${i.id} class=${'row' + (i.stop ? ' off' : '')}><span class="name">${i.ru}</span><button class=${'btn small' + (i.stop ? ' main' : '')} onClick=${() => this.flip(i)}>${i.stop ? 'Вернуть' : 'Закончилось'}</button></div>`)}</div>`; })}</main>`;
+      ${menu && group('Добавки', menu.addons.filter((a) => a.active), true)}
+      ${menu?.categories.map((c) => group(c.ru, menu.items.filter((i) => i.cat === c.id && i.active)))}</main>`;
   }
 }
 

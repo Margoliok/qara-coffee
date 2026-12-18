@@ -1,4 +1,4 @@
-// Разделы управляющего: меню и цены, часы работы, сезон, сотрудники, планшеты.
+// Разделы управляющего: меню, добавки и цены, вечерняя скидка, часы работы, сезон, сотрудники, планшеты.
 import { html, Component } from '../js/vendor/preact-htm.js';
 import { call, clock, Dialog, errText, money, sizeName } from './common.js';
 
@@ -7,9 +7,33 @@ const SEASONS = [['winter', 'Зима'], ['spring', 'Весна'], ['summer', '�
 const STATES = { open: 'принимает заказы', soon: 'не подключена', closed: 'закрыта по расписанию', paused: 'на паузе', offline: 'панель не на связи' };
 
 export class MenuPage extends Component {
-  constructor() { super(); this.state = { menu: null, edit: null, error: '' }; }
+  constructor() { super(); this.state = { menu: null, edit: null, addon: null, error: '' }; }
   componentDidMount() { this.load(); }
   async load() { try { this.setState({ menu: await call('GET', '/menu') }); } catch (e) { this.setState({ error: errText(e) }); } }
+  async saveAddon(e) {
+    e.preventDefault();
+    const { id, grp, kk, ru, price, active, items } = this.state.addon, body = { grp, kk, ru, price: Number(price), active, items };
+    try { await (id ? call('PUT', '/addons/' + id, body) : call('POST', '/addons', body)); this.setState({ addon: null, error: '' }); await this.load(); } catch (err) { this.setState({ error: errText(err) }); }
+  }
+  editAddon(a) {
+    const items = a.id ? this.state.menu.items.filter((i) => i.addons.includes(a.id)).map((i) => i.id) : [];
+    this.setState({ error: '', addon: { ...a, items } });
+  }
+  AddonEditor(a) {
+    const close = () => this.setState({ addon: null, error: '' }), patch = (p) => this.setState((s) => ({ addon: { ...s.addon, ...p }, error: '' }));
+    const { categories, items } = this.state.menu;
+    return html`<${Dialog} label="Добавка" onClose=${close}><form style="display:contents" onSubmit=${(e) => this.saveAddon(e)}>
+      <h2>${a.id ? a.ru : 'Новая добавка'}</h2>
+      <label class="field">Название по-русски<input required maxlength="80" value=${a.ru} onInput=${(e) => patch({ ru: e.target.value })} /></label>
+      <label class="field">Название по-казахски<input required maxlength="80" value=${a.kk} onInput=${(e) => patch({ kk: e.target.value })} /></label>
+      <label class="field">Тип<select value=${a.grp} onChange=${(e) => patch({ grp: e.target.value })}><option value="milk">Молоко: гость выбирает одно</option><option value="extra">Остальное: можно несколько</option></select></label>
+      <label class="field">Цена, ₸<input required type="number" min="1" max="1000000" value=${a.price} onInput=${(e) => patch({ price: e.target.value })} /></label>
+      <label class="check"><input type="checkbox" checked=${a.active} onChange=${(e) => patch({ active: e.target.checked })} />Цена верная, показывать гостям</label>
+      <fieldset class="fits"><legend>К чему подходит</legend>${categories.map((c) => html`<details key=${c.id} open=${items.some((i) => i.cat === c.id && a.items.includes(i.id)) || c.id === 'coffee'}><summary>${c.ru}</summary>${items.filter((i) => i.cat === c.id).map((i) => html`<label class="check" key=${i.id}><input type="checkbox" checked=${a.items.includes(i.id)} onChange=${(e) => patch({ items: e.target.checked ? [...a.items, i.id] : a.items.filter((x) => x !== i.id) })} />${i.ru}</label>`)}</details>`)}</fieldset>
+      ${this.state.error && html`<div class="error" role="alert">${this.state.error}</div>`}
+      <div class="acts"><button class="btn main wide">Сохранить</button><button type="button" class="btn" onClick=${close}>Назад</button></div>
+    </form></${Dialog}>`;
+  }
   async save(e) {
     e.preventDefault();
     const { id, ...x } = this.state.edit;
@@ -38,12 +62,15 @@ export class MenuPage extends Component {
       <div class="acts"><button class="btn main wide">Сохранить</button><button type="button" class="btn" onClick=${close}>Назад</button></div>
     </form></${Dialog}>`;
   }
-  render(_, { menu, edit, error }) {
+  render(_, { menu, edit, addon, error }) {
     return html`<main class="page"><div class="line" style="align-items:center;justify-content:space-between"><h1>Меню и цены</h1><button class="btn main" disabled=${!menu} onClick=${() => this.setState({ error: '', edit: { cat: menu.categories[0].id, kk: '', ru: '', stamp: false, active: true, variants: [{ size: '', price: '', decaf: '' }] } })}>Новая позиция</button></div>
       <p class="muted">Меню общее для всех кофеен. Те же цены должны стоять в Paloma.</p>
-      ${!edit && error && html`<div class="error" role="alert">${error}</div>`}
+      ${!edit && !addon && error && html`<div class="error" role="alert">${error}</div>`}
+      ${menu && html`<div class="line" style="align-items:center"><h3>Добавки</h3><button class="btn small" onClick=${() => this.editAddon({ grp: 'extra', kk: '', ru: '', price: '', active: true })}>Новая добавка</button></div>
+        ${menu.addons.some((a) => !a.active) && html`<p class="muted">Скрытые добавки гости не видят. Проверьте цену и включите нужные.</p>`}
+        <div class="rows">${menu.addons.map((a) => html`<div key=${a.id} class=${'row' + (a.active ? '' : ' hidden')}><span class="name">${a.ru}<div class="muted">${a.active ? '' : 'скрыто, '}${money(a.price)}</div></span><button class="btn small" onClick=${() => this.editAddon(a)}>Изменить</button></div>`)}</div>`}
       ${menu?.categories.map((c) => html`<h3>${c.ru}</h3><div class="rows">${menu.items.filter((i) => i.cat === c.id).map((i) => html`<div key=${i.id} class=${'row' + (i.active ? '' : ' hidden')}><span class="name">${i.ru}<div class="muted">${i.active ? '' : 'скрыто, '}${i.variants.map((v) => `${sizeName(v.size)} ${money(v.price)}`.trim()).join(', ')}</div></span><button class="btn small" onClick=${() => this.setState({ error: '', edit: structuredClone(i) })}>Изменить</button></div>`)}</div>`)}
-      ${edit && this.Editor(edit)}</main>`;
+      ${edit && this.Editor(edit)}${addon && this.AddonEditor(addon)}</main>`;
   }
 }
 
@@ -54,6 +81,16 @@ export class SettingsPage extends Component {
   async run(fn, note = 'Сохранено') { try { await fn(); this.setState({ error: '', note }); await this.load(); return true; } catch (e) { this.setState({ error: errText(e), note: '' }); return false; } }
   shop(id, p) { this.setState((s) => ({ note: '', data: { ...s.data, locations: s.data.locations.map((l) => (l.id === id ? { ...l, ...p, dirty: true } : l)) } })); }
 
+  Evening(v, cats) {
+    const set = (p) => this.setState((s) => ({ note: '', data: { ...s.data, evening: { ...s.data.evening, ...p, dirty: true } } })), { dirty, ...body } = v;
+    return html`<form class="card" style="max-width:560px" onSubmit=${(e) => { e.preventDefault(); this.run(() => call('PUT', '/evening', { ...body, percent: Number(body.percent) })); }}>
+      <label class="check"><input type="checkbox" checked=${v.on} onChange=${(e) => set({ on: e.target.checked })} />Скидка включена</label>
+      <div class="line"><label class="field" style="width:130px">Скидка, %<input required type="number" min="1" max="90" value=${v.percent} onInput=${(e) => set({ percent: e.target.value })} /></label>
+        <label class="field" style="width:150px">Начало<input required type="time" value=${v.from} onInput=${(e) => set({ from: e.target.value })} /></label></div>
+      <div class="line">${cats.map((c) => html`<label class="check" key=${c.id}><input type="checkbox" checked=${v.cats.includes(c.id)} onChange=${(e) => set({ cats: e.target.checked ? [...v.cats, c.id] : v.cats.filter((x) => x !== c.id) })} />${c.ru}</label>`)}</div>
+      ${v.on && !v.cats.length && html`<div class="error">Выберите хотя бы один раздел.</div>`}
+      <button class="btn main" disabled=${!dirty || (v.on && !v.cats.length)}>Сохранить</button></form>`;
+  }
   Shop(l) {
     const day = (i, v) => this.shop(l.id, { hours: l.hours.map((h, j) => (j === i ? v : h)) });
     return html`<div class="card" key=${l.id}><h3>${l.ru}</h3><div class="muted">Сейчас ${STATES[l.state]}</div>
@@ -67,6 +104,7 @@ export class SettingsPage extends Component {
     return html`<main class="page">
       <div aria-live="polite" style="min-height:26px">${s.error ? html`<span class="error">${s.error}</span>` : s.note}</div>
       <section class="section"><h2>Сезон оформления</h2><div class="line">${SEASONS.map(([id, t]) => html`<button key=${id} class=${'btn' + (d.season === id ? ' main' : '')} aria-pressed=${String(d.season === id)} onClick=${() => this.run(() => call('PUT', '/season', { season: id }))}>${t}</button>`)}</div><div class="muted">Меняется картинка в приложении. Накопленные бонусы гостей остаются.</div></section>
+      <section class="section"><h2>Вечерняя скидка</h2><div class="muted">Действует во всех кофейнях от начала до закрытия, по времени оформления заказа. В Paloma скидку бариста делает сам, сумма видна в заказе.</div>${this.Evening(d.evening, d.categories)}</section>
       <section class="section"><h2>Кофейни и часы работы</h2><div class="muted">Время Астаны. Если закрытие раньше открытия, смена идёт за полночь.</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px">${d.locations.map((l) => this.Shop(l))}</div></section>
       <section class="section"><h2>Сотрудники</h2><div class="rows">${d.staff.map((x) => html`<div class=${'row' + (x.active ? '' : ' hidden')} key=${x.id} style="flex-wrap:wrap"><span class="name">${x.name}<div class="muted">${x.role === 'manager' ? 'управляющий' : 'бариста'}${x.active ? '' : ', отключён'}</div></span>
           <button class="btn small" onClick=${() => this.setState({ pinFor: { ...x, pin: '' } })}>Новый PIN</button>
